@@ -2777,6 +2777,11 @@
     }
 
     async function runFullSyncCycle() {
+  // Thêm dòng này: Nếu đang mở Admin Portal thì KHÔNG tự tải dữ liệu cũ về đè lên
+  if (state.isAdminAuthenticated && document.getElementById('adminPortalView').classList.contains('active')) {
+    return;
+  }
+      
       const driveUpdated = await pullDatabaseFromDrive();
       const rtMerged = await syncRealtimeVotesAndReconcile();
       if (driveUpdated || rtMerged) {
@@ -3826,13 +3831,16 @@
       document.getElementById('cfgRealtimeProvider').addEventListener('change', toggleRealtimeProviderFields);
       document.getElementById('connectGoogleDriveBtn').addEventListener('click', triggerGoogleDriveConnect);
       document.getElementById('pushDbToDriveNowBtn').addEventListener('click', async () => {
-        if (!state.googleAccessToken) {
-          showToast('Vui lòng bấm "Kết nối Google Drive (OAuth2)" trước.', 'error');
-          return;
-        }
-        const ok = await pushDatabaseToDrive();
-        if (ok) showToast('Đã ghi đè database.json lên Google Drive thành công!', 'success');
-      });
+  if (!state.googleAccessToken) {
+    showToast('Vui lòng bấm "Kết nối Google Drive (OAuth2)" trước.', 'error');
+    return;
+  }
+  persistLocalDatabase(); // Lưu cứng trạng thái vừa xóa trên máy
+  const ok = await pushDatabaseToDrive();
+  if (ok) {
+    showToast('Đã ghi đè thành công! Hãy F5 ở máy khác để kiểm tra.', 'success');
+  }
+});
 
       document.getElementById('saveCloudConfigBtn').addEventListener('click', () => {
         saveCloudConfig({
