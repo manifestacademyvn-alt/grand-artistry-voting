@@ -1,0 +1,4074 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAND ARTISTRY AWARDS — Hệ Thống Bình Chọn Chính Thức</title>
+
+  <!-- Google Fonts: Playfair Display (Classic Serif) & Plus Jakarta Sans (Modern Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Identity Services (GIS - OAuth 2.0) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Chart.js for Admin Real-time Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF7F0;
+      --bg-cream-soft: #F4EFE4;
+      --bg-card: #FFFFFF;
+      --gold-primary: #9E8248;
+      --gold-metallic: #C5A866;
+      --gold-soft: #DFC994;
+      --gold-deep: #765E2E;
+      --ink-primary: #221D15;
+      --ink-secondary: #5C5242;
+      --ink-muted: #8C7F6B;
+      --border-gold: rgba(158, 130, 72, 0.28);
+      --border-gold-strong: rgba(158, 130, 72, 0.65);
+      --shadow-luxury: 0 14px 36px -10px rgba(118, 94, 46, 0.14);
+      --shadow-card: 0 8px 24px -6px rgba(34, 29, 21, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* ================= HERO HEADER & SILK WAVE RIBBONS ================= */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(180deg, #F3ECE0 0%, #FAF7F0 100%);
+      padding: 48px 20px 36px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .silk-waves-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .award-crown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #5C471E 0%, #9E8248 48%, #735A28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 130, 72, 0.2);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E8B57;
+      box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.6);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(46, 139, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-container {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      flex: 1;
+    }
+
+    /* ================= CATEGORY CAROUSEL ================= */
+    .carousel-section {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carousel-nav-btn {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-gold-strong);
+      background: #FFFFFF;
+      color: var(--gold-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .carousel-nav-btn:hover {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .category-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 6px 2px;
+      flex: 1;
+    }
+
+    .category-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-card {
+      flex: 0 0 auto;
+      min-width: 265px;
+      max-width: 310px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(158, 130, 72, 0.25);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .category-card:hover {
+      border-color: var(--gold-metallic);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .category-card.active {
+      border: 2px solid var(--gold-primary);
+      background: linear-gradient(145deg, #FFFDF8 0%, #F7EFE0 100%);
+      box-shadow: 0 10px 24px -8px rgba(158, 130, 72, 0.35);
+    }
+
+    .category-card .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-card .cat-voted-mini {
+      background: #E8F3EC;
+      color: #216E43;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .category-card .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .category-card .cat-meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ================= IP STATUS & ELIGIBILITY BAR ================= */
+    .ip-status-bar {
+      background: linear-gradient(90deg, #FFFFFF 0%, #FBF8F1 100%);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ip-info-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-cream-soft);
+      border: 1px solid var(--border-gold);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .ip-badge .ip-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold-deep);
+      font-weight: 700;
+    }
+
+    .vote-eligibility-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .vote-eligibility-status.eligible {
+      background: #FBF5E6;
+      border: 1px solid var(--gold-metallic);
+      color: var(--gold-deep);
+    }
+
+    .vote-eligibility-status.completed {
+      background: #EFECE6;
+      border: 1px solid #C8BFB0;
+      color: #6E6558;
+    }
+
+    /* ================= ACTIVE CATEGORY HEADER ================= */
+    .category-stage-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .stage-overline {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .stage-title {
+      font-size: clamp(24px, 3.4vw, 36px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .stage-desc {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .gold-divider {
+      width: 84px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      margin: 16px auto 0;
+    }
+
+    /* ================= 3-COLUMN NOMINEE GRID ================= */
+    .nominee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 960px) {
+      .nominee-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nominee-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .nominee-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(158, 130, 72, 0.26);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nominee-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .nominee-portrait-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #ECE4D4;
+      cursor: pointer;
+    }
+
+    .nominee-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nominee-card:hover .nominee-portrait-wrap img {
+      transform: scale(1.045);
+    }
+
+    .portrait-overlay-hint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25, 20, 14, 0) 55%, rgba(25, 20, 14, 0.65) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 16px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .nominee-portrait-wrap:hover .portrait-overlay-hint {
+      opacity: 1;
+    }
+
+    .hint-pill {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .vote-count-chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(28, 23, 16, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(197, 168, 102, 0.55);
+      color: #F7EEDB;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nominee-body {
+      padding: 20px 20px 22px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nominee-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      margin-bottom: 4px;
+    }
+
+    .nominee-name:hover {
+      color: var(--gold-primary);
+    }
+
+    .nominee-role {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-vote-gold {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EA 100%);
+      color: var(--gold-deep);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-vote-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-metallic) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(158, 130, 72, 0.45);
+    }
+
+    .btn-vote-gold:disabled,
+    .btn-vote-gold.voted-disabled {
+      border-color: #D2C9B8;
+      background: #EFECE5;
+      color: #968D7E;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-vote-gold.voted-this-one {
+      border-color: #9E8248;
+      background: #F4ECDA;
+      color: #765E2E;
+    }
+
+    /* ================= MODALS (NOMINEE PROFILE, VOTE POPUP, LIGHTBOX) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 11, 0.68);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-gold-strong);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.35);
+      animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-box.modal-sm {
+      max-width: 490px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+    }
+
+    /* Profile Modal Layout (Inspired by Reference 2) */
+    .profile-header {
+      padding: 32px 32px 20px;
+      border-bottom: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, #F3ECE0 0%, #FAF7F0 100%);
+      text-align: center;
+    }
+
+    .profile-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .profile-title {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .profile-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 30px;
+      padding: 28px 32px 34px;
+    }
+
+    @media (max-width: 820px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        padding: 22px 20px 28px;
+      }
+    }
+
+    .profile-main-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold-metallic);
+      box-shadow: var(--shadow-luxury);
+      cursor: zoom-in;
+      background: #EAE1D0;
+    }
+
+    .profile-main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-deep);
+      margin: 16px 0 8px;
+    }
+
+    .profile-gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #EAE1D0;
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      border-color: var(--gold-primary);
+      transform: scale(1.03);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .profile-bio {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      white-space: pre-line;
+      margin-bottom: 24px;
+    }
+
+    .profile-categories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .profile-cat-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profile-cat-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--ink-primary);
+    }
+
+    .profile-cat-info span {
+      font-size: 12.5px;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .profile-cat-item .btn-vote-gold {
+      width: auto;
+      min-width: 148px;
+      padding: 9px 18px;
+      font-size: 12.5px;
+    }
+
+    .organizer-support-box {
+      background: #F4EFE4;
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .organizer-support-box strong {
+      color: var(--gold-deep);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Vote Confirmation Modal */
+    .vote-modal-body {
+      padding: 30px 28px 28px;
+    }
+
+    .vote-target-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .vote-target-banner img {
+      width: 56px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-label .req {
+      color: #C0392B;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(158, 130, 72, 0.38);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(158, 130, 72, 0.16);
+    }
+
+    .form-error {
+      color: #C0392B;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .btn-primary-gold {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-metallic) 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px -4px rgba(158, 130, 72, 0.45);
+      transition: var(--transition);
+    }
+
+    .btn-primary-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-gold:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Lightbox Viewer */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 8, 0.92);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-backdrop img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 2px solid var(--gold-metallic);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: #EFE7D6;
+      border-top: 1px solid rgba(158, 130, 72, 0.28);
+      padding: 24px 20px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .admin-trigger-btn {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(158, 130, 72, 0.45);
+      color: var(--gold-deep);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-trigger-btn:hover {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+    }
+
+    /* ================= ADMIN PORTAL OVERLAY ================= */
+    .admin-portal-view {
+      display: none;
+      min-height: 100vh;
+      background: #F5F1E8;
+      color: var(--ink-primary);
+    }
+
+    .admin-portal-view.active {
+      display: block;
+    }
+
+    .admin-topbar {
+      background: #1E1A15;
+      color: #F7EFE0;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 2px solid var(--gold-primary);
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-brand h2 {
+      font-size: 20px;
+      color: var(--gold-soft);
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-admin-outline {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 168, 102, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F5EAD2;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-admin-outline:hover {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+    }
+
+    .admin-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(158, 130, 72, 0.25);
+    }
+
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(158, 130, 72, 0.32);
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(158, 130, 72, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .admin-card h3 {
+      font-size: 19px;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .admin-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-guide-box {
+      background: #FAF6EC;
+      border-left: 4px solid var(--gold-primary);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .step-guide-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .step-guide-box li {
+      margin-bottom: 4px;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-gold-strong);
+      background: #FFF;
+      color: var(--gold-deep);
+      transition: var(--transition);
+    }
+
+    .btn-sm:hover {
+      background: var(--gold-primary);
+      color: #FFF;
+    }
+
+    .btn-danger {
+      border-color: #E0A8A3;
+      color: #B83227;
+      background: #FFF6F5;
+    }
+
+    .btn-danger:hover {
+      background: #C0392B;
+      color: #FFF;
+    }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.admin-table th,
+    table.admin-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #EFEAE0;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.admin-table th {
+      background: #FAF6EC;
+      color: var(--gold-deep);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(158, 130, 72, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-top: 4px;
+    }
+
+    .gallery-preview-admin {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-preview-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold-strong);
+    }
+
+    .gallery-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-preview-item button {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(185, 28, 28, 0.9);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: #1E1A15;
+      color: #FAF6EC;
+      border-left: 4px solid var(--gold-metallic);
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      animation: slideUp 0.25s ease;
+    }
+
+    .toast-item.error {
+      border-left-color: #E74C3C;
+    }
+
+    .toast-item.success {
+      border-left-color: #2ECC71;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       PUBLIC VOTING APPLICATION VIEW
+  ====================================================================== -->
+  <div id="publicAppView">
+    <!-- Hero Header with Flowing Golden Silk Ribbons -->
+    <header class="hero-header">
+      <svg class="silk-waves-bg" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="silkGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C5A866" stop-opacity="0.22" />
+            <stop offset="50%" stop-color="#9E8248" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#DFC994" stop-opacity="0.26" />
+          </linearGradient>
+          <linearGradient id="silkGold2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9E8248" stop-opacity="0.18" />
+            <stop offset="50%" stop-color="#E8D8B0" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#9E8248" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="silkStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C5A866" stop-opacity="0.05" />
+            <stop offset="50%" stop-color="#9E8248" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#C5A866" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#silkGold1)" d="M0,64 C320,160 540,-20 920,96 C1180,178 1320,120 1440,84 L1440,0 L0,0 Z"></path>
+        <path fill="url(#silkGold2)" d="M0,145 C360,40 680,220 1080,110 C1260,60 1370,95 1440,130 L1440,0 L0,0 Z"></path>
+        <path fill="none" stroke="url(#silkStroke)" stroke-width="1.5" d="M-40,115 C340,210 660,15 1040,135 C1240,198 1360,150 1480,110"></path>
+        <path fill="none" stroke="url(#silkStroke)" stroke-width="1" d="M-40,175 C390,70 720,245 1120,135 C1280,90 1390,125 1480,155"></path>
+      </svg>
+
+      <div class="hero-inner">
+        <div class="award-crown-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+          </svg>
+          <span>GRAND ARTISTRY AWARDS 2026</span>
+        </div>
+        <h1 class="hero-title" id="awardMainTitle">Giải Thưởng Tinh Hoa Nghệ Thuật</h1>
+        <p class="hero-subtitle" id="awardMainSubtitle">
+          Tôn vinh những dấu ấn sáng tạo kiệt xuất và cá nhân truyền cảm hứng mạnh mẽ nhất năm. Mỗi địa chỉ IP được bình chọn duy nhất 01 lần cho mỗi hạng mục.
+        </p>
+        <div class="sync-pill">
+          <span class="pulse-dot"></span>
+          <span id="liveSyncStatusText">Đồng bộ thời gian thực • Dữ liệu trực tiếp</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Voting Stage -->
+    <main class="main-container">
+      <!-- Horizontal Category Carousel -->
+      <section class="carousel-section" aria-label="Danh sách hạng mục bình chọn">
+        <div class="carousel-wrapper">
+          <button type="button" class="carousel-nav-btn" id="catPrevBtn" title="Cuộn sang trái" aria-label="Hạng mục trước">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="category-track" id="categoryCarouselTrack"></div>
+
+          <button type="button" class="carousel-nav-btn" id="catNextBtn" title="Cuộn sang phải" aria-label="Hạng mục tiếp theo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- IP Security & Eligibility Status Bar -->
+      <section class="ip-status-bar" aria-live="polite">
+        <div class="ip-info-group">
+          <div class="ip-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>IP của bạn: <span class="ip-code" id="maskedIpDisplay">Đang xác thực...</span></span>
+          </div>
+          <span style="font-size: 12.5px; color: var(--ink-muted);" id="ipLockHint">
+            Bảo mật chống trùng lặp theo mạng &amp; hạng mục
+          </span>
+        </div>
+
+        <div class="vote-eligibility-status eligible" id="eligibilityStatusBadge">
+          <span id="eligibilityStatusText">Trạng thái: Bạn còn 1 lượt bình chọn cho hạng mục này</span>
+        </div>
+      </section>
+
+      <!-- Active Category Heading -->
+      <section class="category-stage-header">
+        <div class="stage-overline" id="activeCategoryOverline">HẠNG MỤC ĐỀ CỬ</div>
+        <h2 class="stage-title" id="activeCategoryTitle">Đang tải hạng mục...</h2>
+        <p class="stage-desc" id="activeCategoryDesc"></p>
+        <div class="gold-divider"></div>
+      </section>
+
+      <!-- 3-Column Nominee Grid -->
+      <section class="nominee-grid" id="nomineeGrid"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>GRAND ARTISTRY AWARDS</strong> &copy; 2026 — Hội đồng Nghệ thuật &amp; Ban Tổ Chức Giải Thưởng.
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span id="storageModeBadge" style="font-size: 12px; color: var(--ink-muted);">Chế độ: Demo Ready</span>
+          <button type="button" class="admin-trigger-btn" id="openAdminBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Admin Portal
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       NOMINEE PROFILE DETAIL MODAL
+  ====================================================================== -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" data-close-modal="profileModal" aria-label="Đóng">&times;</button>
+      <div class="profile-header">
+        <div class="profile-badge">HỒ SƠ ĐỀ CỬ CHÍNH THỨC</div>
+        <h2 class="profile-title" id="profNomineeName">Tên Ứng Cử Viên</h2>
+        <div class="profile-subtitle" id="profNomineeRole">Vai trò / Lĩnh vực</div>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Left Column: Main Portrait + Gallery Thumbnails -->
+        <div>
+          <div class="profile-main-photo" id="profMainPhotoBox" title="Nhấn để phóng to ảnh">
+            <img id="profMainImg" src="" alt="Ảnh chân dung ứng cử viên" />
+          </div>
+          <div class="gallery-label">Thư viện hình ảnh (Nhấn để xem &amp; phóng to)</div>
+          <div class="profile-gallery-strip" id="profGalleryStrip"></div>
+        </div>
+
+        <!-- Right Column: Biography + Participating Categories + Organizer Info -->
+        <div>
+          <h3 class="profile-section-title">Tiểu sử &amp; Dấu ấn nổi bật</h3>
+          <div class="profile-bio" id="profNomineeBio"></div>
+
+          <h3 class="profile-section-title">Hạng mục đang góp mặt</h3>
+          <div class="profile-categories-list" id="profCategoriesList"></div>
+
+          <div class="organizer-support-box">
+            <strong>Hỗ trợ kỹ thuật &amp; Quy chế Ban Tổ Chức</strong>
+            Mỗi địa chỉ IP công cộng được ghi nhận tối đa 01 phiếu hợp lệ cho mỗi hạng mục. Mọi thắc mắc về kết quả hoặc kỹ thuật bình chọn, vui lòng liên hệ Ban Thư Ký Giải Thưởng: <em>hotro@grandartistryawards.vn</em> — Hotline: <em>1900 6868</em>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VOTE CONFIRMATION POP-UP MODAL (3 MANDATORY FIELDS)
+  ====================================================================== -->
+  <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true">
+    <div class="modal-box modal-sm">
+      <button type="button" class="modal-close-btn" data-close-modal="voteModal" aria-label="Đóng">&times;</button>
+      <div class="vote-modal-body">
+        <div class="profile-badge">XÁC NHẬN PHIẾU BẦU</div>
+        <h3 class="font-serif" style="font-size: 24px; color: var(--ink-primary);">Gửi Bình Chọn Của Bạn</h3>
+
+        <div class="vote-target-banner">
+          <img id="voteModalImg" src="" alt="" />
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--gold-primary); text-transform: uppercase;" id="voteModalCatName">Hạng mục</div>
+            <div class="font-serif" style="font-size: 18px; font-weight: 700; color: var(--ink-primary);" id="voteModalNomName">Ứng cử viên</div>
+            <div style="font-size: 12px; color: var(--ink-muted);">IP xác thực: <strong id="voteModalIpText">...</strong></div>
+          </div>
+        </div>
+
+        <form id="voteSubmitForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="voterFullName">1. Họ và tên người bình chọn <span class="req">*</span></label>
+            <input type="text" id="voterFullName" class="form-control" placeholder="VD: Nguyễn Minh Anh" required />
+            <div class="form-error" id="errVoterName">Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 ký tự).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voterEmail">2. Địa chỉ Email <span class="req">*</span></label>
+            <input type="email" id="voterEmail" class="form-control" placeholder="VD: minhanh@gmail.com" required />
+            <div class="form-error" id="errVoterEmail">Vui lòng nhập địa chỉ Email hợp lệ.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voterPrediction">3. Dự đoán số người có cùng lựa chọn giống bạn <span class="req">*</span></label>
+            <input type="number" id="voterPrediction" class="form-control" min="1" step="1" placeholder="VD: 1250" required />
+            <div class="form-error" id="errVoterPrediction">Vui lòng nhập một số nguyên dương lớn hơn 0.</div>
+          </div>
+
+          <button type="submit" class="btn-primary-gold" id="confirmVoteSubmitBtn">GỬI BÌNH CHỌN</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ADMIN LOGIN MODAL
+  ====================================================================== -->
+  <div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true">
+    <div class="modal-box modal-sm">
+      <button type="button" class="modal-close-btn" data-close-modal="adminLoginModal" aria-label="Đóng">&times;</button>
+      <div class="vote-modal-body">
+        <div class="profile-badge">QUẢN TRỊ HỆ THỐNG</div>
+        <h3 class="font-serif" style="font-size: 24px; margin-bottom: 6px;">Đăng Nhập Admin Portal</h3>
+        <p style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 18px;">
+          Khu vực dành riêng cho Hội đồng Quản trị &amp; Kỹ thuật viên Giải thưởng.
+        </p>
+
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="adminUser">Tên đăng nhập (Username)</label>
+            <input type="text" id="adminUser" class="form-control" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPass">Mật khẩu (Password)</label>
+            <input type="password" id="adminPass" class="form-control" autocomplete="current-password" required />
+          </div>
+          <div class="form-error" id="adminLoginError" style="margin-bottom: 12px;">Tên đăng nhập hoặc mật khẩu không chính xác.</div>
+          <button type="submit" class="btn-primary-gold">ĐĂNG NHẬP QUẢN TRỊ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX ZOOM VIEWER
+  ====================================================================== -->
+  <div class="lightbox-backdrop" id="lightboxModal">
+    <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng phóng to">&times;</button>
+    <img id="lightboxImg" src="" alt="Xem chi tiết hình ảnh" />
+  </div>
+
+  <!-- =====================================================================
+       ADMIN DASHBOARD PORTAL (5 FULL TABS)
+  ====================================================================== -->
+  <div class="admin-portal-view" id="adminPortalView">
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DFC994" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <div>
+          <h2 class="font-serif">ADMIN PORTAL — GRAND ARTISTRY AWARDS</h2>
+          <div style="font-size: 11.5px; color: #C5B9A5;" id="adminDriveStatusTop">Google Drive: Chưa kết nối (Đang dùng dữ liệu cục bộ/Demo)</div>
+        </div>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <button type="button" class="btn-admin-outline" id="adminManualSyncBtn">Đồng bộ ngay</button>
+        <button type="button" class="btn-admin-outline" id="exitAdminToPublicBtn">Xem Trang Bình Chọn</button>
+        <button type="button" class="btn-admin-outline" id="adminLogoutBtn">Đăng xuất</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <!-- Admin Navigation Tabs -->
+      <nav class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-admin-tab="tabDriveConfig">1. Cấu hình Drive &amp; Realtime</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tabCategories">2. Quản lý Hạng mục</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tabNominees">3. Quản lý Ứng cử viên</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tabVotesIp">4. Lượt Vote &amp; Mở khóa IP</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tabAnalytics">5. Biểu đồ &amp; Xuất Báo Cáo</button>
+      </nav>
+
+      <!-- TAB 1: GOOGLE DRIVE & REALTIME CONFIG -->
+      <section class="admin-panel active" id="tabDriveConfig">
+        <div class="admin-card">
+          <h3>Kết nối Lưu trữ Đám mây Google Drive API v3 &amp; Realtime Database</h3>
+
+          <div class="step-guide-box">
+            <strong>Hướng dẫn thiết lập nhanh 3 bước (Không cần Google Apps Script):</strong>
+            <ol>
+              <li><strong>Google Cloud Console:</strong> Bật <em>Google Drive API</em>, tạo <em>API Key</em> và <em>OAuth 2.0 Client ID</em> (loại Web Application, thêm domain Vercel của bạn vào <em>Authorized JavaScript origins</em>).</li>
+              <li><strong>Realtime Database (Nhận vote từ khách):</strong> Tạo <em>Firebase Realtime Database</em> (hoặc Supabase) để lưu phiếu bầu &amp; khóa IP tức thì từ khách truy cập.</li>
+              <li><strong>Kết nối &amp; Triển khai:</strong> Dán các khóa bên dưới, bấm <strong>"Kết nối Google Drive"</strong> để tự động tạo thư mục <code>Voting_System_Data</code> và file <code>database.json</code>, sau đó sao chép Link Triển Khai hoặc dán ID vào mã nguồn.</li>
+            </ol>
+          </div>
+
+          <div class="admin-grid-2">
+            <div>
+              <h4 style="margin-bottom: 12px; color: var(--gold-deep);">A. Cấu hình Google Drive API v3 (OAuth2 + Public Read)</h4>
+              <div class="form-group">
+                <label class="form-label">Google OAuth2 Client ID</label>
+                <input type="text" id="cfgGoogleClientId" class="form-control" placeholder="123456789-xxxx.apps.googleusercontent.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Google API Key (Dùng cho Public View đọc database.json)</label>
+                <input type="text" id="cfgGoogleApiKey" class="form-control" placeholder="AIzaSy..." />
+              </div>
+              <div class="admin-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Folder ID (Voting_System_Data)</label>
+                  <input type="text" id="cfgDriveFolderId" class="form-control" placeholder="Tự động tạo khi kết nối" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Database File ID (database.json)</label>
+                  <input type="text" id="cfgDatabaseFileId" class="form-control" placeholder="Tự động tạo khi kết nối" />
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+                <button type="button" class="btn-primary-gold" style="width: auto;" id="connectGoogleDriveBtn">
+                  Kết nối Google Drive (OAuth2)
+                </button>
+                <button type="button" class="btn-sm" id="pushDbToDriveNowBtn">Ghi đè database.json lên Drive</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 12px; color: var(--gold-deep);">B. Cấu hình Tiếp nhận Phiếu bầu &amp; Khóa IP Realtime</h4>
+              <div class="form-group">
+                <label class="form-label">Nền tảng Realtime Trung gian</label>
+                <select id="cfgRealtimeProvider" class="form-control">
+                  <option value="firebase">Firebase Realtime Database (REST API)</option>
+                  <option value="supabase">Supabase (REST API)</option>
+                  <option value="demo">Chế độ Demo / Local Browser Storage</option>
+                </select>
+              </div>
+              <div class="form-group" id="firebaseUrlGroup">
+                <label class="form-label">Firebase Realtime Database URL</label>
+                <input type="url" id="cfgFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              </div>
+              <div id="supabaseFieldsGroup" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label">Supabase Project URL</label>
+                  <input type="url" id="cfgSupabaseUrl" class="form-control" placeholder="https://xxxx.supabase.co" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Supabase Anon Public Key</label>
+                  <input type="text" id="cfgSupabaseKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+                <button type="button" class="btn-primary-gold" style="width: auto;" id="saveCloudConfigBtn">Lưu Cấu Hình</button>
+                <button type="button" class="btn-sm" id="copyDeployShareLinkBtn">Sao chép Link Triển Khai Công Khai</button>
+              </div>
+              <p style="font-size: 12px; color: var(--ink-muted); margin-top: 8px;">
+                Mẹo: Dùng "Sao chép Link Triển Khai Công Khai" hoặc điền trực tiếp vào biến <code>DEFAULT_CLOUD_CONFIG</code> ở đầu mã JavaScript trước khi đẩy lên Vercel để mọi người dùng đều tự động kết nối Drive &amp; Realtime.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Thông tin Giải thưởng Hiển thị Trang chủ</h3>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label class="form-label">Tiêu đề Giải thưởng</label>
+              <input type="text" id="cfgAwardTitle" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mô tả ngắn / Thông điệp</label>
+              <input type="text" id="cfgAwardSubtitle" class="form-control" />
+            </div>
+          </div>
+          <button type="button" class="btn-sm" id="saveBrandingBtn">Cập nhật Tiêu đề &amp; Đồng bộ</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATEGORIES MANAGEMENT -->
+      <section class="admin-panel" id="tabCategories">
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h3 id="catFormHeading">Thêm Hạng Mục Mới</h3>
+            <form id="categoryForm">
+              <input type="hidden" id="editCategoryId" />
+              <div class="form-group">
+                <label class="form-label">Tên hạng mục <span class="req">*</span></label>
+                <input type="text" id="catNameInput" class="form-control" placeholder="VD: Nghệ Sĩ Truyền Cảm Hứng Của Năm" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mô tả tiêu chí hạng mục</label>
+                <textarea id="catDescInput" class="form-control" rows="3" placeholder="Mô tả ngắn gọn ý nghĩa của hạng mục..."></textarea>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-primary-gold" style="width: auto;">Lưu Hạng Mục</button>
+                <button type="button" class="btn-sm" id="resetCatFormBtn">Hủy sửa</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h3>Danh Sách &amp; Thứ Tự Hạng Mục</h3>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Thứ tự</th>
+                    <th>Tên hạng mục</th>
+                    <th>Số Đề cử</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCategoriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: NOMINEES MANAGEMENT (WITH GOOGLE DRIVE IMAGE UPLOAD) -->
+      <section class="admin-panel" id="tabNominees">
+        <div class="admin-card">
+          <h3 id="nomFormHeading">Thêm Ứng Cử Viên Mới</h3>
+          <form id="nomineeForm">
+            <input type="hidden" id="editNomineeId" />
+            <div class="admin-grid-2">
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Tên ứng cử viên / Tác phẩm <span class="req">*</span></label>
+                  <input type="text" id="nomNameInput" class="form-control" placeholder="VD: Minh Khuê" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Danh hiệu / Vai trò ngắn <span class="req">*</span></label>
+                  <input type="text" id="nomRoleInput" class="form-control" placeholder="VD: Ca sĩ & Nhạc sĩ đương đại" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Hạng mục tham gia (Có thể chọn nhiều) <span class="req">*</span></label>
+                  <div id="nomCategoriesCheckboxes" style="display: flex; flex-direction: column; gap: 6px; background: #FAF6EC; padding: 12px; border-radius: 10px; border: 1px solid var(--border-gold);"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Tiểu sử chi tiết &amp; Thành tích nổi bật <span class="req">*</span></label>
+                  <textarea id="nomBioInput" class="form-control" rows="5" placeholder="Nhập tiểu sử, tác phẩm tiêu biểu, giải thưởng đã đạt được..." required></textarea>
+                </div>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Ảnh đại diện chính (Upload trực tiếp lên Google Drive)</label>
+                  <input type="file" id="nomMainPhotoFile" accept="image/*" class="form-control" />
+                  <div style="margin-top: 8px; display: flex; gap: 12px; align-items: center;">
+                    <img id="nomMainPhotoPreview" src="" alt="Preview" style="width: 72px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-gold-strong); background: #EEE;" />
+                    <div style="flex: 1;">
+                      <input type="text" id="nomMainPhotoUrl" class="form-control" placeholder="Hoặc dán URL ảnh trực tiếp (https://...)" />
+                      <small style="color: var(--ink-muted); font-size: 11.5px;">Khi chọn file từ máy tính, hệ thống tự động tải lên thư mục <code>Voting_System_Data</code> trên Drive và lấy link <code>lh3.googleusercontent.com</code>.</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Thư viện ảnh phụ (Gallery — Chọn nhiều ảnh cùng lúc)</label>
+                  <input type="file" id="nomGalleryFiles" accept="image/*" multiple class="form-control" />
+                  <div class="gallery-preview-admin" id="nomGalleryAdminPreview"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button type="submit" class="btn-primary-gold" style="width: auto;" id="saveNomineeSubmitBtn">Lưu Ứng Cử Viên</button>
+              <button type="button" class="btn-sm" id="resetNomFormBtn">Làm mới Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>
+            <span>Danh Sách Ứng Cử Viên</span>
+            <select id="adminFilterNomCat" class="form-control" style="width: auto; min-width: 240px; font-size: 13px;">
+              <option value="ALL">Tất cả hạng mục</option>
+            </select>
+          </h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ảnh</th>
+                  <th>Ứng cử viên</th>
+                  <th>Hạng mục tham gia</th>
+                  <th>Tổng Vote</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminNomineesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VOTE MANAGEMENT & IP UNLOCKER -->
+      <section class="admin-panel" id="tabVotesIp">
+        <div class="admin-grid-2">
+          <!-- Manual Vote Adjustment -->
+          <div class="admin-card">
+            <h3>Điều Chỉnh Số Lượt Vote Thủ Công</h3>
+            <div class="form-group">
+              <label class="form-label">Chọn Hạng mục</label>
+              <select id="manualVoteCatSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chọn Ứng cử viên</label>
+              <select id="manualVoteNomSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số lượt vote hiện tại / Nhập số mới</label>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="number" id="manualVoteNumberInput" class="form-control" style="width: 140px;" min="0" />
+                <button type="button" class="btn-sm" id="btnVotePlus1">+1 Vote</button>
+                <button type="button" class="btn-sm" id="btnVotePlus10">+10 Votes</button>
+                <button type="button" class="btn-sm" id="btnVoteMinus1">-1 Vote</button>
+                <button type="button" class="btn-primary-gold" style="width: auto; padding: 8px 16px;" id="btnApplyExactVote">Cập nhật số mới</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- IP Lock Manager -->
+          <div class="admin-card">
+            <h3>Quản Lý Khóa IP &amp; Mở Khóa Nhanh</h3>
+            <div class="form-group">
+              <label class="form-label">Mở khóa thủ công một địa chỉ IP (Reset toàn bộ hạng mục cho IP này)</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="manualUnlockIpInput" class="form-control" placeholder="VD: 113.161.45.12" />
+                <button type="button" class="btn-primary-gold" style="width: auto; padding: 8px 16px;" id="btnManualUnlockIp">Mở khóa IP</button>
+              </div>
+            </div>
+            <div style="max-height: 210px; overflow-y: auto; border: 1px solid #EFEAE0; border-radius: 10px;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Địa chỉ IP</th>
+                    <th>Hạng mục đã khóa</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminIpLocksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Vote Logs Table -->
+        <div class="admin-card">
+          <h3>
+            <span>Nhật Ký Phiếu Bầu Chi Tiết (<span id="totalVoteLogsCount">0</span> phiếu)</span>
+            <input type="text" id="voteLogSearchInput" class="form-control" style="width: 280px; font-size: 13px;" placeholder="Tìm theo tên, email, IP, ứng cử viên..." />
+          </h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Người bình chọn</th>
+                  <th>Email</th>
+                  <th>Dự đoán</th>
+                  <th>IP</th>
+                  <th>Hạng mục</th>
+                  <th>Ứng cử viên</th>
+                  <th>Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="adminVoteLogsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ANALYTICS CHARTS & CSV/EXCEL EXPORT -->
+      <section class="admin-panel" id="tabAnalytics">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng Phiếu Bầu</div>
+            <div class="kpi-value" id="kpiTotalVotes">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng Hạng Mục</div>
+            <div class="kpi-value" id="kpiTotalCats">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng Ứng Cử Viên</div>
+            <div class="kpi-value" id="kpiTotalNoms">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">IP Độc Nhất Đã Vote</div>
+            <div class="kpi-value" id="kpiUniqueIps">0</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>
+            <span>Thống Kê &amp; So Sánh Tỷ Lệ Bình Chọn Theo Hạng Mục</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <select id="analyticsCategorySelect" class="form-control" style="width: auto; min-width: 250px; font-size: 13px;"></select>
+              <button type="button" class="btn-primary-gold" style="width: auto; padding: 9px 16px;" id="exportCsvExcelBtn">
+                Xuất Báo Cáo CSV / Excel
+              </button>
+            </div>
+          </h3>
+
+          <div class="admin-grid-2" style="margin-top: 18px;">
+            <div style="background: #FAF8F3; padding: 16px; border-radius: 12px; border: 1px solid #EFE8D8;">
+              <h4 style="font-size: 14px; color: var(--gold-deep); margin-bottom: 10px;">Biểu đồ Cột — Số lượng phiếu bầu</h4>
+              <div style="height: 300px; position: relative;">
+                <canvas id="votesBarChart"></canvas>
+              </div>
+            </div>
+
+            <div style="background: #FAF8F3; padding: 16px; border-radius: 12px; border: 1px solid #EFE8D8;">
+              <h4 style="font-size: 14px; color: var(--gold-deep); margin-bottom: 10px;">Biểu đồ Tròn — Tỷ lệ phần trăm (%)</h4>
+              <div style="height: 300px; position: relative;">
+                <canvas id="votesPieChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DEFAULT CLOUD CONFIGURATION (Điền sẵn nếu muốn hardcode trước khi đẩy GitHub)
+     * =========================================================================
+     */
+    const DEFAULT_CLOUD_CONFIG = {
+      googleClientId: '',       // VD: '1234567890-abc.apps.googleusercontent.com'
+      googleApiKey: '',         // VD: 'AIzaSy...'
+      driveFolderId: '',        // Tự động điền khi Admin kết nối Drive
+      databaseFileId: '',       // Tự động điền khi Admin kết nối Drive
+      realtimeProvider: 'demo', // 'firebase' | 'supabase' | 'demo'
+      firebaseUrl: '',          // VD: 'https://your-project-default-rtdb.firebaseio.com'
+      supabaseUrl: '',          // VD: 'https://your-project.supabase.co'
+      supabaseKey: ''           // Supabase Anon Public Key
+    };
+
+    const ADMIN_CREDENTIALS = {
+      username: 'ADMINDEPTRAISO1VN',
+      password: '2958843593937593599'
+    };
+
+    const STORAGE_KEYS = {
+      CONFIG: 'gaa_cloud_config_v1',
+      DATABASE: 'gaa_local_database_v1',
+      LOCAL_LOCKS: 'gaa_ip_locks_v1',
+      ADMIN_SESSION: 'gaa_admin_auth_v1'
+    };
+
+    /**
+     * =========================================================================
+     * 2. RICH INITIAL SAMPLE DATA (3 Categories x 3 Nominees = 9 Nominees)
+     * =========================================================================
+     */
+    function createDefaultDatabase() {
+      return {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        settings: {
+          awardTitle: 'Giải Thưởng Tinh Hoa Nghệ Thuật',
+          awardSubtitle: 'Tôn vinh những dấu ấn sáng tạo kiệt xuất và cá nhân truyền cảm hứng mạnh mẽ nhất năm. Mỗi địa chỉ IP được bình chọn duy nhất 01 lần cho mỗi hạng mục.'
+        },
+        categories: [
+          {
+            id: 'cat_inspiring_artist',
+            name: 'Nghệ Sĩ Truyền Cảm Hứng Của Năm',
+            description: 'Vinh danh những nghệ sĩ có sức ảnh hưởng tích cực sâu rộng, bền bỉ cống hiến cho cộng đồng và nâng tầm thẩm mỹ nghệ thuật đương đại.'
+          },
+          {
+            id: 'cat_best_work',
+            name: 'Tác Phẩm Điện Ảnh & Sân Khấu Xuất Sắc',
+            description: 'Ghi nhận các dự án điện ảnh, vở diễn sân khấu và phim tài liệu nghệ thuật giàu giá trị nhân văn, tạo tiếng vang lớn trong nước và quốc tế.'
+          },
+          {
+            id: 'cat_breakthrough_talent',
+            name: 'Gương Mặt Trẻ Đột Phá Nghệ Thuật',
+            description: 'Tôn vinh thế hệ nghệ sĩ trẻ tiên phong phá vỡ giới hạn sáng tạo, kết hợp hài hòa giữa bản sắc văn hóa dân tộc và ngôn ngữ đương đại.'
+          }
+        ],
+        nominees: [
+          // Category 1 Nominees
+          {
+            id: 'nom_minh_khue',
+            name: 'Minh Khuê',
+            role: 'Ca sĩ & Nhạc sĩ Đương đại',
+            categoryIds: ['cat_inspiring_artist'],
+            mainPhoto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Minh Khuê là biểu tượng giao thoa giữa âm nhạc dân gian ngũ cung và hòa âm giao hưởng hiện đại. Trong suốt năm qua, chuỗi hòa nhạc thiện nguyện "Thanh Âm Di Sản" do cô khởi xướng đã đi qua 12 tỉnh thành, gây quỹ xây dựng thư viện nghệ thuật cho trẻ em vùng cao.\n\nAlbum phòng thu thứ tư của cô đạt vị trí Quán quân trên nhiều bảng xếp hạng âm nhạc uy tín và được giới phê bình đánh giá là cột mốc mới của nhạc Việt đương đại.',
+            votes: { cat_inspiring_artist: 1428 }
+          },
+          {
+            id: 'nom_hoang_bach_nguyen',
+            name: 'Hoàng Bách Nguyên',
+            role: 'Đạo diễn Điện ảnh & Nghệ thuật Thị giác',
+            categoryIds: ['cat_inspiring_artist', 'cat_best_work'],
+            mainPhoto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Với hơn 15 năm miệt mài phía sau ống kính, đạo diễn Hoàng Bách Nguyên luôn kiên định với ngôn ngữ điện ảnh giàu chất thơ và chiều sâu tâm lý. Anh đồng thời là người sáng lập quỹ đào tạo nhà làm phim độc lập trẻ tại Việt Nam.\n\nTác phẩm mới nhất của anh không chỉ chinh phục khán giả phòng vé mà còn vinh dự tranh giải tại hai liên hoan phim quốc tế lớn ở châu Á.',
+            votes: { cat_inspiring_artist: 1295, cat_best_work: 980 }
+          },
+          {
+            id: 'nom_thao_vy_an',
+            name: 'Thảo Vy An',
+            role: 'Nghệ sĩ Violin & Giám đốc Âm nhạc',
+            categoryIds: ['cat_inspiring_artist'],
+            mainPhoto: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Trở về từ Học viện Âm nhạc Quốc gia Vienna, Thảo Vy An đã mang âm nhạc cổ điển đến gần hơn với công chúng đại chúng thông qua các buổi biểu diễn ngoài trời tại những không gian kiến trúc lịch sử.\n\nTiếng đàn tinh tế, nội lực cùng tâm huyết ươm mầm tài năng nhí giúp cô trở thành hình mẫu nghệ sĩ trí thức truyền cảm hứng mạnh mẽ cho giới trẻ.',
+            votes: { cat_inspiring_artist: 1184 }
+          },
+
+          // Category 2 Nominees
+          {
+            id: 'nom_anh_trang_ben_song',
+            name: 'Ánh Trăng Trên Bến Sông Xưa',
+            role: 'Phim Điện Ảnh Nghệ Thuật • Đạo diễn Lê Minh Quân',
+            categoryIds: ['cat_best_work'],
+            mainPhoto: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Lấy bối cảnh vùng đồng bằng Bắc Bộ thập niên 1950, "Ánh Trăng Trên Bến Sông Xưa" tái hiện số phận con người giữa những biến thiên lịch sử bằng những khung hình duy mỹ như tranh lụa.\n\nBộ phim nhận được cơn mưa lời khen về diễn xuất, thiết kế mỹ thuật và phần nhạc nền được thu âm trực tiếp cùng dàn nhạc giao hưởng 60 nhạc công.',
+            votes: { cat_best_work: 1640 }
+          },
+          {
+            id: 'nom_dai_lua_vang',
+            name: 'Dải Lụa Vàng Phương Đông',
+            role: 'Vở Diễn Thực Cảnh & Múa Đương Đại',
+            categoryIds: ['cat_best_work'],
+            mainPhoto: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Quy tụ hơn 120 nghệ sĩ múa, nghệ nhân làng nghề dệt lụa truyền thống và công nghệ trình chiếu ánh sáng 3D Mapping trên mặt nước, "Dải Lụa Vàng Phương Đông" đã tạo nên chuẩn mực mới cho nghệ thuật biểu diễn sân khấu Việt Nam.\n\nHơn 85 đêm diễn cháy vé liên tiếp đã chứng minh sức sống mãnh liệt của văn hóa truyền thống khi được kể bằng ngôn ngữ sân khấu hiện đại.',
+            votes: { cat_best_work: 1512 }
+          },
+          {
+            id: 'nom_khuc_giao_mua',
+            name: 'Khúc Giao Mùa Đất Việt',
+            role: 'Phim Tài Liệu Âm Nhạc Di Sản',
+            categoryIds: ['cat_best_work'],
+            mainPhoto: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Hành trình 3 năm ghi hình dọc chiều dài đất nước để lưu giữ những làn điệu Ca trù, Hát Xoan, Đờn ca tài tử và Cồng chiêng Tây Nguyên qua lời kể chân thực của các nghệ nhân cao niên.\n\nTác phẩm được chọn chiếu mở màn tại Tuần lễ Văn hóa Việt Nam ở Paris và Tokyo.',
+            votes: { cat_best_work: 1120 }
+          },
+
+          // Category 3 Nominees
+          {
+            id: 'nom_tran_gia_bao',
+            name: 'Trần Gia Bảo',
+            role: 'Nhà Thiết Kế Thời Trang Di Sản & Bền Vững',
+            categoryIds: ['cat_breakthrough_talent'],
+            mainPhoto: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Ở tuổi 26, Trần Gia Bảo gây tiếng vang lớn tại Tuần lễ Thời trang Milan với bộ sưu tập sử dụng tơ sen, sợi chuối và kỹ thuật nhuộm chàm tự nhiên của đồng bào vùng cao.\n\nCác thiết kế của anh vừa mang phom dáng kiến trúc hiện đại, vừa tôn vinh bàn tay tài hoa của nghệ nhân thủ công Việt Nam.',
+            votes: { cat_breakthrough_talent: 1376 }
+          },
+          {
+            id: 'nom_khanh_linh',
+            name: 'Lê Ngọc Khánh Linh',
+            role: 'Biên Đạo Múa Đương Đại Quốc Tế',
+            categoryIds: ['cat_breakthrough_talent'],
+            mainPhoto: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Lê Ngọc Khánh Linh là nữ biên đạo trẻ người Việt đầu tiên giành giải Nhất cuộc thi Biên đạo Múa Đương đại châu Á – Thái Bình Dương.\n\nNgôn ngữ hình thể của cô khai thác chuyển động mềm mại của thư pháp Á Đông kết hợp nhịp điệu đương đại đầy bùng nổ.',
+            votes: { cat_breakthrough_talent: 1490 }
+          },
+          {
+            id: 'nom_dang_khoa',
+            name: 'Nguyễn Vũ Đăng Khoa',
+            role: 'Nghệ Sĩ Điêu Khắc & Sắp Đặt Ánh Sáng',
+            categoryIds: ['cat_breakthrough_talent'],
+            mainPhoto: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=85',
+            gallery: [
+              'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85',
+              'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=800&q=85'
+            ],
+            bio: 'Nguyễn Vũ Đăng Khoa biến những chất liệu tái chế và tre nứa truyền thống thành các tác phẩm điêu khắc ánh sáng quy mô lớn, tạo nên hiệu ứng bóng đổ kỳ ảo khi tương tác với người xem.\n\nTriển lãm cá nhân của anh thu hút hơn 45.000 lượt khách tham quan chỉ trong 3 tuần mở cửa.',
+            votes: { cat_breakthrough_talent: 1218 }
+          }
+        ],
+        votes: [
+          {
+            id: 'vote_seed_1',
+            categoryId: 'cat_inspiring_artist',
+            categoryName: 'Nghệ Sĩ Truyền Cảm Hứng Của Năm',
+            nomineeId: 'nom_minh_khue',
+            nomineeName: 'Minh Khuê',
+            voterName: 'Trần Hoàng Nam',
+            voterEmail: 'hoangnam.art@gmail.com',
+            prediction: 1500,
+            ip: '113.161.82.14',
+            timestamp: '2026-12-12T09:15:00.000Z'
+          },
+          {
+            id: 'vote_seed_2',
+            categoryId: 'cat_best_work',
+            categoryName: 'Tác Phẩm Điện Ảnh & Sân Khấu Xuất Sắc',
+            nomineeId: 'nom_anh_trang_ben_song',
+            nomineeName: 'Ánh Trăng Trên Bến Sông Xưa',
+            voterName: 'Lê Thu Hà',
+            voterEmail: 'thuha.cinema@gmail.com',
+            prediction: 1650,
+            ip: '14.232.190.77',
+            timestamp: '2026-12-12T14:22:00.000Z'
+          },
+          {
+            id: 'vote_seed_3',
+            categoryId: 'cat_breakthrough_talent',
+            categoryName: 'Gương Mặt Trẻ Đột Phá Nghệ Thuật',
+            nomineeId: 'nom_khanh_linh',
+            nomineeName: 'Lê Ngọc Khánh Linh',
+            voterName: 'Phạm Quốc Bảo',
+            voterEmail: 'quocbao.design@gmail.com',
+            prediction: 1480,
+            ip: '27.72.98.201',
+            timestamp: '2026-12-13T08:05:00.000Z'
+          }
+        ],
+        ipLocks: {
+          '113.161.82.14__cat_inspiring_artist': { ip: '113.161.82.14', categoryId: 'cat_inspiring_artist', nomineeId: 'nom_minh_khue', lockedAt: '2026-12-12T09:15:00.000Z' },
+          '14.232.190.77__cat_best_work': { ip: '14.232.190.77', categoryId: 'cat_best_work', nomineeId: 'nom_anh_trang_ben_song', lockedAt: '2026-12-12T14:22:00.000Z' },
+          '27.72.98.201__cat_breakthrough_talent': { ip: '27.72.98.201', categoryId: 'cat_breakthrough_talent', nomineeId: 'nom_khanh_linh', lockedAt: '2026-12-13T08:05:00.000Z' }
+        },
+        unlockedLog: {}
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 3. GLOBAL APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      config: loadCloudConfig(),
+      db: loadInitialDatabase(),
+      activeCategoryId: null,
+      clientIp: null,
+      maskedIp: 'Đang xác thực...',
+      fingerprint: '',
+      localIpLocks: loadLocalLocks(),
+      realtimeVotes: [],
+      realtimeLocks: {},
+      googleAccessToken: null,
+      tokenClient: null,
+      isAdminAuthenticated: sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true',
+      pendingVoteTarget: null,
+      editingGalleryList: [],
+      barChartInstance: null,
+      pieChartInstance: null,
+      pollTimer: null
+    };
+
+    if (state.db.categories.length > 0) {
+      state.activeCategoryId = state.db.categories[0].id;
+    }
+
+    /**
+     * =========================================================================
+     * 4. CONFIG & STORAGE HELPERS
+     * =========================================================================
+     */
+    function loadCloudConfig() {
+      let cfg = { ...DEFAULT_CLOUD_CONFIG };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (saved) cfg = { ...cfg, ...JSON.parse(saved) };
+      } catch (e) {
+        console.warn('Config parse warning:', e);
+      }
+
+      // Check URL ?cfg= base64 deploy link parameter
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const encodedCfg = params.get('cfg');
+        if (encodedCfg) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encodedCfg))));
+          cfg = { ...cfg, ...decoded };
+          localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
+        }
+      } catch (e) {
+        console.warn('URL cfg parse warning:', e);
+      }
+      return cfg;
+    }
+
+    function saveCloudConfig(newCfg) {
+      state.config = { ...state.config, ...newCfg };
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
+      updateStorageModeBadge();
+    }
+
+    function loadInitialDatabase() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.DATABASE);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.nominees)) {
+            return normalizeDatabase(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Local DB load fallback:', e);
+      }
+      const def = createDefaultDatabase();
+      localStorage.setItem(STORAGE_KEYS.DATABASE, JSON.stringify(def));
+      return def;
+    }
+
+    function normalizeDatabase(raw) {
+      const def = createDefaultDatabase();
+      return {
+        version: raw.version || 1,
+        updatedAt: raw.updatedAt || new Date().toISOString(),
+        settings: { ...def.settings, ...(raw.settings || {}) },
+        categories: Array.isArray(raw.categories) ? raw.categories : def.categories,
+        nominees: Array.isArray(raw.nominees) ? raw.nominees.map(n => ({
+          ...n,
+          categoryIds: Array.isArray(n.categoryIds) ? n.categoryIds : [],
+          gallery: Array.isArray(n.gallery) && n.gallery.length ? n.gallery : (n.mainPhoto ? [n.mainPhoto] : []),
+          votes: n.votes && typeof n.votes === 'object' ? n.votes : {}
+        })) : def.nominees,
+        votes: Array.isArray(raw.votes) ? raw.votes : [],
+        ipLocks: raw.ipLocks && typeof raw.ipLocks === 'object' ? raw.ipLocks : {},
+        unlockedLog: raw.unlockedLog && typeof raw.unlockedLog === 'object' ? raw.unlockedLog : {}
+      };
+    }
+
+    function persistLocalDatabase() {
+      state.db.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEYS.DATABASE, JSON.stringify(state.db));
+      } catch (e) {
+        console.warn('LocalStorage quota warning:', e);
+      }
+    }
+
+    function loadLocalLocks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LOCAL_LOCKS);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalLock(lockKey, payload) {
+      state.localIpLocks[lockKey] = payload;
+      try {
+        localStorage.setItem(STORAGE_KEYS.LOCAL_LOCKS, JSON.stringify(state.localIpLocks));
+      } catch {}
+    }
+
+    // Cross-tab realtime sync on same device
+    const voteBroadcast = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('gaa_voting_channel') : null;
+    if (voteBroadcast) {
+      voteBroadcast.onmessage = (event) => {
+        if (event.data && event.data.type === 'VOTE_RECORDED') {
+          state.localIpLocks = loadLocalLocks();
+          state.db = loadInitialDatabase();
+          renderAllPublicUI();
+        }
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 5. MULTI-LAYER PUBLIC IP RESOLUTION & ANTI-FRAUD LOCK ENGINE
+     * =========================================================================
+     */
+    function computeBrowserFingerprint() {
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillStyle = '#9E8248';
+        ctx.fillText('GAA-FP-2026', 2, 2);
+        const canvasHash = canvas.toDataURL().slice(-32);
+        const raw = [
+          navigator.userAgent,
+          navigator.language,
+          screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+          Intl.DateTimeFormat().resolvedOptions().timeZone,
+          navigator.hardwareConcurrency || '4',
+          canvasHash
+        ].join('|');
+
+        let hash = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          hash ^= raw.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return 'fp_' + (hash >>> 0).toString(16);
+      } catch {
+        return 'fp_fallback';
+      }
+    }
+
+    function maskIpAddress(ip) {
+      if (!ip) return '0.0.xxx.xxx';
+      if (ip.includes('.')) {
+        const parts = ip.split('.');
+        if (parts.length === 4) {
+          return `${parts[0]}.${parts[1]}.xxx.xxx`;
+        }
+      }
+      if (ip.includes(':')) {
+        const parts = ip.split(':');
+        return `${parts[0] || '2400'}:${parts[1] || '800'}:xxxx:xxxx`;
+      }
+      return ip.slice(0, 6) + '.xxx.xxx';
+    }
+
+    async function resolvePublicIp() {
+      const endpoints = [
+        { url: 'https://api.ipify.org?format=json', extract: d => d.ip },
+        { url: 'https://ipapi.co/json/', extract: d => d.ip },
+        { url: 'https://ipinfo.io/json', extract: d => d.ip },
+        { url: 'https://api64.ipify.org?format=json', extract: d => d.ip }
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(ep.url, { signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const ip = ep.extract(data);
+            if (ip && typeof ip === 'string') {
+              state.clientIp = ip.trim();
+              state.maskedIp = maskIpAddress(state.clientIp);
+              localStorage.setItem('gaa_last_known_ip', state.clientIp);
+              return state.clientIp;
+            }
+          }
+        } catch (err) {
+          // Try next endpoint in fallback chain
+        }
+      }
+
+      const cachedIp = localStorage.getItem('gaa_last_known_ip') || '127.0.0.1';
+      state.clientIp = cachedIp;
+      state.maskedIp = maskIpAddress(cachedIp);
+      return cachedIp;
+    }
+
+    function makeLockKey(ip, categoryId) {
+      const safeIp = String(ip || 'unknown').replace(/[.#$\[\]/]/g, '_');
+      return `${safeIp}__${categoryId}`;
+    }
+
+    function getIpLockStatusForCategory(categoryId) {
+      if (!categoryId) return { locked: false, nomineeId: null };
+      const ip = state.clientIp || localStorage.getItem('gaa_last_known_ip');
+      const lockKey = makeLockKey(ip, categoryId);
+      const unlockedAt = state.db.unlockedLog?.[lockKey] || state.db.unlockedLog?.[ip] || null;
+
+      // 1. Check Google Drive / Master DB ipLocks
+      const dbLock = state.db.ipLocks?.[lockKey];
+      if (dbLock) {
+        if (!unlockedAt || new Date(dbLock.lockedAt) > new Date(unlockedAt)) {
+          return { locked: true, nomineeId: dbLock.nomineeId || null };
+        }
+      }
+
+      // 2. Check Realtime DB locks
+      const rtLock = state.realtimeLocks?.[lockKey];
+      if (rtLock) {
+        if (!unlockedAt || new Date(rtLock.lockedAt) > new Date(unlockedAt)) {
+          return { locked: true, nomineeId: rtLock.nomineeId || null };
+        }
+      }
+
+      // 3. Check Master DB votes array directly
+      if (ip && Array.isArray(state.db.votes)) {
+        const matchedVote = state.db.votes.find(v => v.ip === ip && v.categoryId === categoryId);
+        if (matchedVote) {
+          return { locked: true, nomineeId: matchedVote.nomineeId };
+        }
+      }
+
+      // 4. Check Local Browser Storage Lock (also clears if Admin unlocked IP remotely)
+      const localLock = state.localIpLocks?.[lockKey];
+      if (localLock) {
+        if (unlockedAt && new Date(unlockedAt) >= new Date(localLock.lockedAt)) {
+          delete state.localIpLocks[lockKey];
+          localStorage.setItem(STORAGE_KEYS.LOCAL_LOCKS, JSON.stringify(state.localIpLocks));
+          return { locked: false, nomineeId: null };
+        }
+        return { locked: true, nomineeId: localLock.nomineeId || null };
+      }
+
+      return { locked: false, nomineeId: null };
+    }
+
+    /**
+     * =========================================================================
+     * 6. GOOGLE DRIVE API v3 (REST + GIS OAUTH2) & REALTIME SYNC ENGINE
+     * =========================================================================
+     */
+    function initGoogleIdentityServices() {
+      const clientId = state.config.googleClientId?.trim();
+      if (!clientId || typeof google === 'undefined' || !google.accounts?.oauth2) {
+        return false;
+      }
+      state.tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'https://www.googleapis.com/auth/drive.file',
+        callback: async (tokenResponse) => {
+          if (tokenResponse && tokenResponse.access_token) {
+            state.googleAccessToken = tokenResponse.access_token;
+            document.getElementById('adminDriveStatusTop').textContent = 'Google Drive: Đã kết nối OAuth2 ✓';
+            showToast('Kết nối Google Drive thành công! Đang khởi tạo thư mục dữ liệu...', 'success');
+            await ensureDriveFolderAndDatabase();
+          }
+        }
+      });
+      return true;
+    }
+
+    function triggerGoogleDriveConnect() {
+      const clientId = document.getElementById('cfgGoogleClientId').value.trim();
+      const apiKey = document.getElementById('cfgGoogleApiKey').value.trim();
+      if (!clientId) {
+        showToast('Vui lòng nhập Google OAuth2 Client ID trước khi kết nối.', 'error');
+        return;
+      }
+      saveCloudConfig({ googleClientId: clientId, googleApiKey: apiKey });
+      if (!initGoogleIdentityServices()) {
+        showToast('Thư viện Google Identity Services chưa tải xong hoặc Client ID không hợp lệ.', 'error');
+        return;
+      }
+      state.tokenClient.requestAccessToken({ prompt: 'consent' });
+    }
+
+    async function ensureDriveFolderAndDatabase() {
+      if (!state.googleAccessToken) return;
+      try {
+        // 1. Find or create folder "Voting_System_Data"
+        let folderId = state.config.driveFolderId?.trim();
+        if (!folderId) {
+          const qFolder = encodeURIComponent("name='Voting_System_Data' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+          const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${qFolder}&fields=files(id,name)`, {
+            headers: { Authorization: `Bearer ${state.googleAccessToken}` }
+          });
+          const searchData = await searchRes.json();
+          if (searchData.files && searchData.files.length > 0) {
+            folderId = searchData.files[0].id;
+          } else {
+            const createFolderRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${state.googleAccessToken}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: 'Voting_System_Data',
+                mimeType: 'application/vnd.google-apps.folder'
+              })
+            });
+            const folderObj = await createFolderRes.json();
+            folderId = folderObj.id;
+          }
+          saveCloudConfig({ driveFolderId: folderId });
+          document.getElementById('cfgDriveFolderId').value = folderId;
+        }
+
+        // 2. Find or create database.json inside Voting_System_Data
+        let dbFileId = state.config.databaseFileId?.trim();
+        if (!dbFileId) {
+          const qFile = encodeURIComponent(`name='database.json' and '${folderId}' in parents and trashed=false`);
+          const fileSearchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${qFile}&fields=files(id,name)`, {
+            headers: { Authorization: `Bearer ${state.googleAccessToken}` }
+          });
+          const fileSearchData = await fileSearchRes.json();
+
+          if (fileSearchData.files && fileSearchData.files.length > 0) {
+            dbFileId = fileSearchData.files[0].id;
+            saveCloudConfig({ databaseFileId: dbFileId });
+            document.getElementById('cfgDatabaseFileId').value = dbFileId;
+            await makeDriveFilePublic(dbFileId);
+            await pullDatabaseFromDrive();
+          } else {
+            dbFileId = await createDatabaseFileOnDrive(folderId, state.db);
+            saveCloudConfig({ databaseFileId: dbFileId });
+            document.getElementById('cfgDatabaseFileId').value = dbFileId;
+          }
+        } else {
+          await makeDriveFilePublic(dbFileId);
+          await pushDatabaseToDrive();
+        }
+
+        renderAdminAll();
+        showToast('Đã đồng bộ thư mục Voting_System_Data & database.json trên Google Drive!', 'success');
+      } catch (err) {
+        console.error('Drive init error:', err);
+        showToast('Lỗi khởi tạo Google Drive: ' + err.message, 'error');
+      }
+    }
+
+    async function makeDriveFilePublic(fileId) {
+      if (!state.googleAccessToken || !fileId) return;
+      await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}/permissions`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.googleAccessToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ role: 'reader', type: 'anyone' })
+      });
+    }
+
+    async function createDatabaseFileOnDrive(folderId, dbPayload) {
+      const boundary = '-------GAA_BOUNDARY_' + Date.now();
+      const metadata = {
+        name: 'database.json',
+        mimeType: 'application/json',
+        parents: [folderId]
+      };
+      const multipartBody =
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\n` +
+        `Content-Type: application/json\r\n\r\n` +
+        `${JSON.stringify(dbPayload, null, 2)}\r\n` +
+        `--${boundary}--`;
+
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.googleAccessToken}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body: multipartBody
+      });
+      const data = await res.json();
+      if (!data.id) throw new Error('Không thể tạo file database.json trên Drive');
+      await makeDriveFilePublic(data.id);
+      return data.id;
+    }
+
+    async function pushDatabaseToDrive() {
+      persistLocalDatabase();
+      const fileId = state.config.databaseFileId?.trim();
+      if (!state.googleAccessToken || !fileId) return false;
+
+      try {
+        const res = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${state.googleAccessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(state.db, null, 2)
+        });
+        if (!res.ok) throw new Error('PATCH database.json thất bại (' + res.status + ')');
+        return true;
+      } catch (err) {
+        console.error('pushDatabaseToDrive error:', err);
+        showToast('Cảnh báo đồng bộ Drive: ' + err.message, 'error');
+        return false;
+      }
+    }
+
+    async function uploadImageFileToDrive(file) {
+      // Fallback to compressed DataURL in Demo mode if Drive OAuth2 is not connected
+      if (!state.googleAccessToken || !state.config.driveFolderId) {
+        return await compressImageToDataUrl(file, 900, 0.84);
+      }
+
+      const boundary = '-------GAA_IMG_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const metadata = {
+        name: `nominee_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`,
+        parents: [state.config.driveFolderId]
+      };
+
+      const metaPart =
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\n` +
+        `Content-Type: ${file.type || 'image/jpeg'}\r\n\r\n`;
+      const endPart = `\r\n--${boundary}--`;
+
+      const multipartBlob = new Blob([metaPart, file, endPart], {
+        type: `multipart/related; boundary=${boundary}`
+      });
+
+      const uploadRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.googleAccessToken}`
+        },
+        body: multipartBlob
+      });
+
+      const uploadJson = await uploadRes.json();
+      if (!uploadJson.id) {
+        throw new Error('Upload ảnh lên Google Drive thất bại');
+      }
+
+      await makeDriveFilePublic(uploadJson.id);
+      return `https://lh3.googleusercontent.com/d/${uploadJson.id}`;
+    }
+
+    function compressImageToDataUrl(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Public View: Fetch database.json directly from Google Drive API v3 (alt=media&t=timestamp)
+    async function pullDatabaseFromDrive() {
+      const fileId = state.config.databaseFileId?.trim();
+      const apiKey = state.config.googleApiKey?.trim();
+      if (!fileId || !apiKey) return false;
+
+      try {
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}&t=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const remoteDb = await res.json();
+        if (remoteDb && Array.isArray(remoteDb.categories) && Array.isArray(remoteDb.nominees)) {
+          state.db = normalizeDatabase(remoteDb);
+          persistLocalDatabase();
+          return true;
+        }
+      } catch (err) {
+        console.warn('Public Drive poll warning:', err);
+      }
+      return false;
+    }
+
+    /**
+     * =========================================================================
+     * 7. REALTIME VOTE LAYER (FIREBASE RTDB / SUPABASE REST / DEMO)
+     * =========================================================================
+     */
+    async function pushVoteToRealtime(voteRecord, lockKey, lockObj) {
+      const { realtimeProvider, firebaseUrl, supabaseUrl, supabaseKey } = state.config;
+
+      if (realtimeProvider === 'firebase' && firebaseUrl) {
+        const base = firebaseUrl.replace(/\/+$/, '');
+        // Check server-side lock first
+        const checkRes = await fetch(`${base}/ip_locks/${encodeURIComponent(lockKey)}.json?t=${Date.now()}`);
+        const existingLock = await checkRes.json();
+        if (existingLock && existingLock.ip) {
+          throw new Error('IP này đã thực hiện bình chọn cho hạng mục này trên hệ thống!');
+        }
+        await fetch(`${base}/ip_locks/${encodeURIComponent(lockKey)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lockObj)
+        });
+        await fetch(`${base}/votes/${encodeURIComponent(voteRecord.id)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(voteRecord)
+        });
+        return true;
+      }
+
+      if (realtimeProvider === 'supabase' && supabaseUrl && supabaseKey) {
+        const base = supabaseUrl.replace(/\/+$/, '');
+        const headers = {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        };
+        const checkRes = await fetch(`${base}/rest/v1/ip_locks?lock_key=eq.${encodeURIComponent(lockKey)}`, { headers });
+        const rows = await checkRes.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          throw new Error('IP này đã thực hiện bình chọn cho hạng mục này trên hệ thống!');
+        }
+        await fetch(`${base}/rest/v1/ip_locks`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ lock_key: lockKey, ...lockObj })
+        });
+        await fetch(`${base}/rest/v1/votes`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(voteRecord)
+        });
+        return true;
+      }
+
+      return true;
+    }
+
+    async function syncRealtimeVotesAndReconcile() {
+      const { realtimeProvider, firebaseUrl, supabaseUrl, supabaseKey } = state.config;
+      let fetchedVotes = [];
+      let fetchedLocks = {};
+
+      try {
+        if (realtimeProvider === 'firebase' && firebaseUrl) {
+          const base = firebaseUrl.replace(/\/+$/, '');
+          const [vRes, lRes] = await Promise.all([
+            fetch(`${base}/votes.json?t=${Date.now()}`, { cache: 'no-store' }),
+            fetch(`${base}/ip_locks.json?t=${Date.now()}`, { cache: 'no-store' })
+          ]);
+          const vObj = await vRes.json();
+          const lObj = await lRes.json();
+          if (vObj && typeof vObj === 'object') fetchedVotes = Object.values(vObj);
+          if (lObj && typeof lObj === 'object') fetchedLocks = lObj;
+        } else if (realtimeProvider === 'supabase' && supabaseUrl && supabaseKey) {
+          const base = supabaseUrl.replace(/\/+$/, '');
+          const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` };
+          const [vRes, lRes] = await Promise.all([
+            fetch(`${base}/rest/v1/votes?select=*`, { headers }),
+            fetch(`${base}/rest/v1/ip_locks?select=*`, { headers })
+          ]);
+          const vRows = await vRes.json();
+          const lRows = await lRes.json();
+          if (Array.isArray(vRows)) fetchedVotes = vRows;
+          if (Array.isArray(lRows)) {
+            lRows.forEach(r => { fetchedLocks[r.lock_key] = r; });
+          }
+        }
+      } catch (err) {
+        console.warn('Realtime sync fetch warning:', err);
+      }
+
+      state.realtimeVotes = fetchedVotes;
+      state.realtimeLocks = fetchedLocks;
+
+      // Reconcile new realtime votes into Master DB
+      let hasNewMerged = false;
+      const existingVoteIds = new Set((state.db.votes || []).map(v => v.id));
+
+      for (const rv of fetchedVotes) {
+        if (rv && rv.id && !existingVoteIds.has(rv.id)) {
+          state.db.votes.unshift(rv);
+          existingVoteIds.add(rv.id);
+          const nom = state.db.nominees.find(n => n.id === rv.nomineeId);
+          if (nom) {
+            nom.votes = nom.votes || {};
+            nom.votes[rv.categoryId] = (Number(nom.votes[rv.categoryId]) || 0) + 1;
+          }
+          const lk = makeLockKey(rv.ip, rv.categoryId);
+          state.db.ipLocks[lk] = {
+            ip: rv.ip,
+            categoryId: rv.categoryId,
+            nomineeId: rv.nomineeId,
+            lockedAt: rv.timestamp
+          };
+          hasNewMerged = true;
+        }
+      }
+
+      if (hasNewMerged) {
+        persistLocalDatabase();
+        if (state.googleAccessToken && state.config.databaseFileId) {
+          await pushDatabaseToDrive();
+        }
+      }
+      return hasNewMerged;
+    }
+
+    async function runFullSyncCycle() {
+      const driveUpdated = await pullDatabaseFromDrive();
+      const rtMerged = await syncRealtimeVotesAndReconcile();
+      if (driveUpdated || rtMerged) {
+        renderAllPublicUI();
+        if (state.isAdminAuthenticated && document.getElementById('adminPortalView').classList.contains('active')) {
+          renderAdminAll();
+        }
+      }
+      const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const syncEl = document.getElementById('liveSyncStatusText');
+      if (syncEl) {
+        syncEl.textContent = `Đồng bộ thời gian thực • Cập nhật lúc ${nowTime}`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. PUBLIC UI RENDERING (CAROUSEL, IP BAR, NOMINEE GRID, PROFILE MODAL)
+     * =========================================================================
+     */
+    function getNomineeVotesInCategory(nominee, categoryId) {
+      return Number(nominee?.votes?.[categoryId] || 0);
+    }
+
+    function getCategoryTotalVotes(categoryId) {
+      return state.db.nominees
+        .filter(n => n.categoryIds.includes(categoryId))
+        .reduce((sum, n) => sum + getNomineeVotesInCategory(n, categoryId), 0);
+    }
+
+    function fallbackAvatarSvg(name) {
+      const initials = (name || 'AA')
+        .split(' ')
+        .slice(-2)
+        .map(w => w[0] || '')
+        .join('')
+        .toUpperCase();
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'>
+        <rect width='600' height='800' fill='#EFE6D2'/>
+        <circle cx='300' cy='350' r='110' fill='none' stroke='#9E8248' stroke-width='3'/>
+        <text x='300' y='372' font-family='Georgia, serif' font-size='68' fill='#765E2E' text-anchor='middle'>${initials}</text>
+        <text x='300' y='520' font-family='sans-serif' font-size='20' letter-spacing='4' fill='#9E8248' text-anchor='middle'>GRAND ARTISTRY</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function renderAllPublicUI() {
+      // Branding
+      document.getElementById('awardMainTitle').textContent = state.db.settings?.awardTitle || 'Giải Thưởng Tinh Hoa Nghệ Thuật';
+      document.getElementById('awardMainSubtitle').textContent = state.db.settings?.awardSubtitle || '';
+
+      // Ensure activeCategoryId is valid
+      if (!state.db.categories.some(c => c.id === state.activeCategoryId)) {
+        state.activeCategoryId = state.db.categories[0]?.id || null;
+      }
+
+      renderCategoryCarousel();
+      renderIpStatusBar();
+      renderNomineeGrid();
+      updateStorageModeBadge();
+    }
+
+    function updateStorageModeBadge() {
+      const badge = document.getElementById('storageModeBadge');
+      if (!badge) return;
+      const hasDrive = Boolean(state.config.databaseFileId && state.config.googleApiKey);
+      const rt = state.config.realtimeProvider;
+      if (hasDrive) {
+        badge.textContent = `Cloud Sync: Google Drive + ${rt.toUpperCase()}`;
+      } else {
+        badge.textContent = 'Chế độ: Sẵn sàng (Demo / Local)';
+      }
+    }
+
+    function renderCategoryCarousel() {
+      const track = document.getElementById('categoryCarouselTrack');
+      track.innerHTML = '';
+
+      state.db.categories.forEach((cat, index) => {
+        const isActive = cat.id === state.activeCategoryId;
+        const nomCount = state.db.nominees.filter(n => n.categoryIds.includes(cat.id)).length;
+        const totalVotes = getCategoryTotalVotes(cat.id);
+        const lockInfo = getIpLockStatusForCategory(cat.id);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `category-card ${isActive ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="cat-tag">
+            <span>HẠNG MỤC 0${index + 1}</span>
+            ${lockInfo.locked ? '<span class="cat-voted-mini">✓ Đã bình chọn</span>' : ''}
+          </div>
+          <div class="cat-name">${escapeHtml(cat.name)}</div>
+          <div class="cat-meta">
+            <span>${nomCount} ứng cử viên</span>
+            <span>${totalVotes.toLocaleString('vi-VN')} phiếu</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          state.activeCategoryId = cat.id;
+          renderAllPublicUI();
+        });
+        track.appendChild(card);
+      });
+    }
+
+    function renderIpStatusBar() {
+      document.getElementById('maskedIpDisplay').textContent = state.maskedIp;
+      const statusBadge = document.getElementById('eligibilityStatusBadge');
+      const statusText = document.getElementById('eligibilityStatusText');
+
+      const lockStatus = getIpLockStatusForCategory(state.activeCategoryId);
+      if (lockStatus.locked) {
+        statusBadge.className = 'vote-eligibility-status completed';
+        statusText.textContent = 'Bạn đã hoàn thành bình chọn ở hạng mục này';
+      } else {
+        statusBadge.className = 'vote-eligibility-status eligible';
+        statusText.textContent = 'Trạng thái: Bạn còn 1 lượt bình chọn cho hạng mục này';
+      }
+    }
+
+    function renderNomineeGrid() {
+      const activeCat = state.db.categories.find(c => c.id === state.activeCategoryId);
+      const grid = document.getElementById('nomineeGrid');
+
+      if (!activeCat) {
+        document.getElementById('activeCategoryTitle').textContent = 'Chưa có hạng mục nào';
+        document.getElementById('activeCategoryDesc').textContent = '';
+        grid.innerHTML = '';
+        return;
+      }
+
+      const catIdx = state.db.categories.findIndex(c => c.id === activeCat.id) + 1;
+      document.getElementById('activeCategoryOverline').textContent = `HẠNG MỤC ĐỀ CỬ 0${catIdx}`;
+      document.getElementById('activeCategoryTitle').textContent = activeCat.name;
+      document.getElementById('activeCategoryDesc').textContent = activeCat.description || '';
+
+      const nominees = state.db.nominees.filter(n => n.categoryIds.includes(activeCat.id));
+      const lockStatus = getIpLockStatusForCategory(activeCat.id);
+
+      if (nominees.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--ink-muted);">Chưa có ứng cử viên trong hạng mục này.</div>`;
+        return;
+      }
+
+      grid.innerHTML = nominees.map(nom => {
+        const votes = getNomineeVotesInCategory(nom, activeCat.id);
+        const isThisVoted = lockStatus.locked && lockStatus.nomineeId === nom.id;
+        const btnDisabled = lockStatus.locked ? 'disabled' : '';
+        const btnLabel = lockStatus.locked ? 'ĐÃ BẦU CHỌN' : 'BẦU CHỌN';
+        const btnExtraClass = isThisVoted ? 'voted-disabled voted-this-one' : (lockStatus.locked ? 'voted-disabled' : '');
+        const fallbackSrc = fallbackAvatarSvg(nom.name);
+
+        return `
+          <article class="nominee-card">
+            <div class="nominee-portrait-wrap" data-open-profile="${nom.id}">
+              <span class="vote-count-chip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#DFC994" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                ${votes.toLocaleString('vi-VN')} phiếu
+              </span>
+              <img src="${escapeHtml(nom.mainPhoto || fallbackSrc)}" alt="${escapeHtml(nom.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSrc}'" />
+              <div class="portrait-overlay-hint">
+                <span class="hint-pill">Xem hồ sơ &amp; bộ ảnh</span>
+              </div>
+            </div>
+
+            <div class="nominee-body">
+              <div>
+                <h3 class="nominee-name" data-open-profile="${nom.id}">${escapeHtml(nom.name)}</h3>
+                <p class="nominee-role">${escapeHtml(nom.role)}</p>
+              </div>
+
+              <button type="button"
+                class="btn-vote-gold ${btnExtraClass}"
+                data-trigger-vote="${nom.id}"
+                data-cat-id="${activeCat.id}"
+                ${btnDisabled}>
+                ${btnLabel}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach listeners
+      grid.querySelectorAll('[data-open-profile]').forEach(el => {
+        el.addEventListener('click', () => openNomineeProfileModal(el.getAttribute('data-open-profile')));
+      });
+
+      grid.querySelectorAll('[data-trigger-vote]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nomId = btn.getAttribute('data-trigger-vote');
+          const catId = btn.getAttribute('data-cat-id');
+          openVoteConfirmationModal(nomId, catId);
+        });
+      });
+    }
+
+    function openNomineeProfileModal(nomineeId) {
+      const nom = state.db.nominees.find(n => n.id === nomineeId);
+      if (!nom) return;
+
+      const fallbackSrc = fallbackAvatarSvg(nom.name);
+      const mainImgUrl = nom.mainPhoto || fallbackSrc;
+
+      document.getElementById('profNomineeName').textContent = nom.name;
+      document.getElementById('profNomineeRole').textContent = nom.role;
+      document.getElementById('profNomineeBio').textContent = nom.bio;
+
+      const mainImgEl = document.getElementById('profMainImg');
+      mainImgEl.src = mainImgUrl;
+      mainImgEl.onerror = () => { mainImgEl.src = fallbackSrc; };
+
+      document.getElementById('profMainPhotoBox').onclick = () => openLightbox(mainImgEl.src);
+
+      // Gallery Thumbnails
+      const galleryImages = Array.from(new Set([nom.mainPhoto, ...(nom.gallery || [])].filter(Boolean)));
+      if (galleryImages.length === 0) galleryImages.push(fallbackSrc);
+
+      const strip = document.getElementById('profGalleryStrip');
+      strip.innerHTML = galleryImages.map((imgUrl, idx) => `
+        <div class="gallery-thumb ${idx === 0 ? 'active' : ''}" data-gallery-url="${escapeHtml(imgUrl)}">
+          <img src="${escapeHtml(imgUrl)}" alt="Ảnh ${idx + 1}" onerror="this.onerror=null;this.src='${fallbackSrc}'" />
+        </div>
+      `).join('');
+
+      strip.querySelectorAll('.gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          strip.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          const url = thumb.getAttribute('data-gallery-url');
+          mainImgEl.src = url;
+        });
+        thumb.addEventListener('dblclick', () => {
+          openLightbox(thumb.getAttribute('data-gallery-url'));
+        });
+      });
+
+      // Participating Categories List with Vote Buttons
+      const catListEl = document.getElementById('profCategoriesList');
+      const participatingCats = state.db.categories.filter(c => nom.categoryIds.includes(c.id));
+
+      catListEl.innerHTML = participatingCats.map(cat => {
+        const votes = getNomineeVotesInCategory(nom, cat.id);
+        const lockStatus = getIpLockStatusForCategory(cat.id);
+        const isThisVoted = lockStatus.locked && lockStatus.nomineeId === nom.id;
+        const btnDisabled = lockStatus.locked ? 'disabled' : '';
+        const btnLabel = lockStatus.locked ? 'ĐÃ BẦU CHỌN' : 'BẦU CHỌN';
+        const btnClass = isThisVoted ? 'voted-disabled voted-this-one' : (lockStatus.locked ? 'voted-disabled' : '');
+
+        return `
+          <div class="profile-cat-item">
+            <div class="profile-cat-info">
+              <h4>${escapeHtml(cat.name)}</h4>
+              <span>Hiện có: ${votes.toLocaleString('vi-VN')} lượt bình chọn</span>
+            </div>
+            <button type="button"
+              class="btn-vote-gold ${btnClass}"
+              data-prof-vote-nom="${nom.id}"
+              data-prof-vote-cat="${cat.id}"
+              ${btnDisabled}>
+              ${btnLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      catListEl.querySelectorAll('[data-prof-vote-nom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nId = btn.getAttribute('data-prof-vote-nom');
+          const cId = btn.getAttribute('data-prof-vote-cat');
+          closeModal('profileModal');
+          openVoteConfirmationModal(nId, cId);
+        });
+      });
+
+      openModal('profileModal');
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    /**
+     * =========================================================================
+     * 9. VOTE CONFIRMATION MODAL & STRICT SUBMISSION HANDLER
+     * =========================================================================
+     */
+    function openVoteConfirmationModal(nomineeId, categoryId) {
+      const lockStatus = getIpLockStatusForCategory(categoryId);
+      if (lockStatus.locked) {
+        showToast('Địa chỉ IP của bạn đã hoàn thành bình chọn ở hạng mục này!', 'error');
+        renderAllPublicUI();
+        return;
+      }
+
+      const nom = state.db.nominees.find(n => n.id === nomineeId);
+      const cat = state.db.categories.find(c => c.id === categoryId);
+      if (!nom || !cat) return;
+
+      state.pendingVoteTarget = { nomineeId, categoryId };
+
+      document.getElementById('voteModalImg').src = nom.mainPhoto || fallbackAvatarSvg(nom.name);
+      document.getElementById('voteModalCatName').textContent = cat.name;
+      document.getElementById('voteModalNomName').textContent = nom.name;
+      document.getElementById('voteModalIpText').textContent = state.maskedIp;
+
+      // Reset form & errors
+      document.getElementById('voteSubmitForm').reset();
+      ['errVoterName', 'errVoterEmail', 'errVoterPrediction'].forEach(id => {
+        document.getElementById(id).classList.remove('visible');
+      });
+
+      openModal('voteModal');
+    }
+
+    async function handleVoteFormSubmit(e) {
+      e.preventDefault();
+      if (!state.pendingVoteTarget) return;
+
+      const nameInput = document.getElementById('voterFullName');
+      const emailInput = document.getElementById('voterEmail');
+      const predInput = document.getElementById('voterPrediction');
+
+      const voterName = nameInput.value.trim();
+      const voterEmail = emailInput.value.trim();
+      const predRaw = predInput.value.trim();
+      const prediction = Number(predRaw);
+
+      let isValid = true;
+
+      // Validate Full Name
+      if (voterName.length < 2) {
+        document.getElementById('errVoterName').classList.add('visible');
+        isValid = false;
+      } else {
+        document.getElementById('errVoterName').classList.remove('visible');
+      }
+
+      // Validate Email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailRegex.test(voterEmail)) {
+        document.getElementById('errVoterEmail').classList.add('visible');
+        isValid = false;
+      } else {
+        document.getElementById('errVoterEmail').classList.remove('visible');
+      }
+
+      // Validate Positive Integer Prediction
+      if (!predRaw || !Number.isInteger(prediction) || prediction <= 0) {
+        document.getElementById('errVoterPrediction').classList.add('visible');
+        isValid = false;
+      } else {
+        document.getElementById('errVoterPrediction').classList.remove('visible');
+      }
+
+      if (!isValid) return;
+
+      const submitBtn = document.getElementById('confirmVoteSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'ĐANG XÁC THỰC IP & GỬI PHIẾU...';
+
+      try {
+        // Re-verify real Public IP right at the moment of submission
+        const verifiedIp = await resolvePublicIp();
+        renderIpStatusBar();
+
+        const { nomineeId, categoryId } = state.pendingVoteTarget;
+        const lockCheck = getIpLockStatusForCategory(categoryId);
+        if (lockCheck.locked) {
+          throw new Error('Phát hiện IP của bạn đã bình chọn ở hạng mục này. Hệ thống từ chối lượt vote thứ 2!');
+        }
+
+        const nom = state.db.nominees.find(n => n.id === nomineeId);
+        const cat = state.db.categories.find(c => c.id === categoryId);
+        if (!nom || !cat) throw new Error('Dữ liệu ứng cử viên không tồn tại.');
+
+        const nowIso = new Date().toISOString();
+        const lockKey = makeLockKey(verifiedIp, categoryId);
+
+        const voteRecord = {
+          id: 'vote_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          categoryId,
+          categoryName: cat.name,
+          nomineeId,
+          nomineeName: nom.name,
+          voterName,
+          voterEmail,
+          prediction,
+          ip: verifiedIp,
+          fingerprint: state.fingerprint,
+          timestamp: nowIso
+        };
+
+        const lockObj = {
+          ip: verifiedIp,
+          fingerprint: state.fingerprint,
+          categoryId,
+          nomineeId,
+          lockedAt: nowIso
+        };
+
+        // 1. Push to Realtime Layer (Firebase / Supabase)
+        await pushVoteToRealtime(voteRecord, lockKey, lockObj);
+
+        // 2. Hard lock locally & in Master DB state
+        saveLocalLock(lockKey, lockObj);
+        state.db.ipLocks[lockKey] = lockObj;
+        state.db.votes.unshift(voteRecord);
+        nom.votes = nom.votes || {};
+        nom.votes[categoryId] = (Number(nom.votes[categoryId]) || 0) + 1;
+
+        persistLocalDatabase();
+
+        // If Admin token is active in this session, also sync directly to Drive
+        if (state.googleAccessToken && state.config.databaseFileId) {
+          await pushDatabaseToDrive();
+        }
+
+        if (voteBroadcast) {
+          voteBroadcast.postMessage({ type: 'VOTE_RECORDED', categoryId, nomineeId });
+        }
+
+        closeModal('voteModal');
+        renderAllPublicUI();
+        showToast(`Bình chọn thành công cho "${nom.name}"! Cảm ơn bạn đã tham gia.`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Không thể gửi bình chọn lúc này.', 'error');
+        renderAllPublicUI();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'GỬI BÌNH CHỌN';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. ADMIN PORTAL CONTROLLER (ALL 5 MODULES)
+     * =========================================================================
+     */
+    function openAdminEntry() {
+      if (state.isAdminAuthenticated) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.remove('visible');
+        openModal('adminLoginModal');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value;
+
+      if (u === ADMIN_CREDENTIALS.username && p === ADMIN_CREDENTIALS.password) {
+        state.isAdminAuthenticated = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        closeModal('adminLoginModal');
+        showAdminDashboard();
+        showToast('Đăng nhập Admin Portal thành công!', 'success');
+      } else {
+        document.getElementById('adminLoginError').classList.add('visible');
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('publicAppView').style.display = 'none';
+      document.getElementById('adminPortalView').classList.add('active');
+      window.location.hash = 'admin';
+      populateAdminConfigInputs();
+      renderAdminAll();
+    }
+
+    function exitAdminToPublic() {
+      document.getElementById('adminPortalView').classList.remove('active');
+      document.getElementById('publicAppView').style.display = 'block';
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      renderAllPublicUI();
+    }
+
+    function populateAdminConfigInputs() {
+      document.getElementById('cfgGoogleClientId').value = state.config.googleClientId || '';
+      document.getElementById('cfgGoogleApiKey').value = state.config.googleApiKey || '';
+      document.getElementById('cfgDriveFolderId').value = state.config.driveFolderId || '';
+      document.getElementById('cfgDatabaseFileId').value = state.config.databaseFileId || '';
+      document.getElementById('cfgRealtimeProvider').value = state.config.realtimeProvider || 'demo';
+      document.getElementById('cfgFirebaseUrl').value = state.config.firebaseUrl || '';
+      document.getElementById('cfgSupabaseUrl').value = state.config.supabaseUrl || '';
+      document.getElementById('cfgSupabaseKey').value = state.config.supabaseKey || '';
+      document.getElementById('cfgAwardTitle').value = state.db.settings?.awardTitle || '';
+      document.getElementById('cfgAwardSubtitle').value = state.db.settings?.awardSubtitle || '';
+      toggleRealtimeProviderFields();
+    }
+
+    function toggleRealtimeProviderFields() {
+      const val = document.getElementById('cfgRealtimeProvider').value;
+      document.getElementById('firebaseUrlGroup').style.display = val === 'firebase' ? 'block' : 'none';
+      document.getElementById('supabaseFieldsGroup').style.display = val === 'supabase' ? 'block' : 'none';
+    }
+
+    function renderAdminAll() {
+      renderAdminCategories();
+      renderAdminNomineeFormCategories();
+      renderAdminNomineesTable();
+      renderAdminVotesAndIpTab();
+      renderAdminAnalyticsTab();
+    }
+
+    // --- Tab 2: Categories CRUD & Reorder ---
+    function renderAdminCategories() {
+      const tbody = document.getElementById('adminCategoriesTableBody');
+      tbody.innerHTML = state.db.categories.map((cat, idx) => {
+        const nomCount = state.db.nominees.filter(n => n.categoryIds.includes(cat.id)).length;
+        return `
+          <tr>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn-sm" data-move-cat="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="btn-sm" data-move-cat="${idx}" data-dir="1" ${idx === state.db.categories.length - 1 ? 'disabled' : ''}>↓</button>
+            </td>
+            <td>
+              <strong>${escapeHtml(cat.name)}</strong>
+              <div style="font-size: 12px; color: var(--ink-muted);">${escapeHtml(cat.description || '')}</div>
+            </td>
+            <td>${nomCount}</td>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn-sm" data-edit-cat="${cat.id}">Sửa</button>
+              <button type="button" class="btn-sm btn-danger" data-del-cat="${cat.id}">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-move-cat]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const i = Number(btn.getAttribute('data-move-cat'));
+          const dir = Number(btn.getAttribute('data-dir'));
+          const target = i + dir;
+          if (target < 0 || target >= state.db.categories.length) return;
+          const arr = state.db.categories;
+          [arr[i], arr[target]] = [arr[target], arr[i]];
+          await pushDatabaseToDrive();
+          renderAdminAll();
+          showToast('Đã cập nhật thứ tự hạng mục.', 'success');
+        });
+      });
+
+      tbody.querySelectorAll('[data-edit-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = state.db.categories.find(c => c.id === btn.getAttribute('data-edit-cat'));
+          if (!cat) return;
+          document.getElementById('catFormHeading').textContent = 'Chỉnh Sửa Hạng Mục';
+          document.getElementById('editCategoryId').value = cat.id;
+          document.getElementById('catNameInput').value = cat.name;
+          document.getElementById('catDescInput').value = cat.description || '';
+        });
+      });
+
+      tbody.querySelectorAll('[data-del-cat]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-del-cat');
+          if (!confirm('Bạn có chắc chắn muốn xóa hạng mục này?')) return;
+          state.db.categories = state.db.categories.filter(c => c.id !== id);
+          state.db.nominees.forEach(n => {
+            n.categoryIds = n.categoryIds.filter(cid => cid !== id);
+          });
+          await pushDatabaseToDrive();
+          renderAdminAll();
+          showToast('Đã xóa hạng mục.', 'success');
+        });
+      });
+    }
+
+    // --- Tab 3: Nominees CRUD + Google Drive Image Upload ---
+    function renderAdminNomineeFormCategories(selectedIds = []) {
+      const container = document.getElementById('nomCategoriesCheckboxes');
+      container.innerHTML = state.db.categories.map(cat => `
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; cursor: pointer;">
+          <input type="checkbox" name="nomCatCheck" value="${cat.id}" ${selectedIds.includes(cat.id) ? 'checked' : ''} />
+          <span>${escapeHtml(cat.name)}</span>
+        </label>
+      `).join('');
+
+      // Also update filter dropdown
+      const filterSelect = document.getElementById('adminFilterNomCat');
+      const prevVal = filterSelect.value;
+      filterSelect.innerHTML = `<option value="ALL">Tất cả hạng mục</option>` +
+        state.db.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      if ([...filterSelect.options].some(o => o.value === prevVal)) filterSelect.value = prevVal;
+    }
+
+    function renderAdminGalleryPreview() {
+      const box = document.getElementById('nomGalleryAdminPreview');
+      box.innerHTML = state.editingGalleryList.map((url, idx) => `
+        <div class="gallery-preview-item">
+          <img src="${escapeHtml(url)}" alt="Gallery ${idx + 1}" />
+          <button type="button" data-remove-gal="${idx}" title="Xóa ảnh này">&times;</button>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-remove-gal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-remove-gal'));
+          state.editingGalleryList.splice(i, 1);
+          renderAdminGalleryPreview();
+        });
+      });
+    }
+
+    function renderAdminNomineesTable() {
+      const filterCat = document.getElementById('adminFilterNomCat').value;
+      const tbody = document.getElementById('adminNomineesTableBody');
+
+      const filtered = filterCat === 'ALL'
+        ? state.db.nominees
+        : state.db.nominees.filter(n => n.categoryIds.includes(filterCat));
+
+      tbody.innerHTML = filtered.map(nom => {
+        const catNames = nom.categoryIds
+          .map(cid => state.db.categories.find(c => c.id === cid)?.name)
+          .filter(Boolean)
+          .join(', ');
+        const totalVotes = Object.values(nom.votes || {}).reduce((a, b) => a + Number(b || 0), 0);
+        const fallbackSrc = fallbackAvatarSvg(nom.name);
+
+        return `
+          <tr>
+            <td>
+              <img src="${escapeHtml(nom.mainPhoto || fallbackSrc)}" alt="" style="width: 46px; height: 60px; object-fit: cover; border-radius: 6px;" onerror="this.onerror=null;this.src='${fallbackSrc}'" />
+            </td>
+            <td>
+              <strong>${escapeHtml(nom.name)}</strong>
+              <div style="font-size: 12px; color: var(--ink-muted);">${escapeHtml(nom.role)}</div>
+            </td>
+            <td style="max-width: 260px;">${escapeHtml(catNames || 'Chưa gán hạng mục')}</td>
+            <td><strong>${totalVotes.toLocaleString('vi-VN')}</strong></td>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn-sm" data-edit-nom="${nom.id}">Sửa</button>
+              <button type="button" class="btn-sm btn-danger" data-del-nom="${nom.id}">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-edit-nom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nom = state.db.nominees.find(n => n.id === btn.getAttribute('data-edit-nom'));
+          if (!nom) return;
+          document.getElementById('nomFormHeading').textContent = 'Chỉnh Sửa Ứng Cử Viên: ' + nom.name;
+          document.getElementById('editNomineeId').value = nom.id;
+          document.getElementById('nomNameInput').value = nom.name;
+          document.getElementById('nomRoleInput').value = nom.role;
+          document.getElementById('nomBioInput').value = nom.bio;
+          document.getElementById('nomMainPhotoUrl').value = nom.mainPhoto || '';
+          document.getElementById('nomMainPhotoPreview').src = nom.mainPhoto || fallbackAvatarSvg(nom.name);
+          state.editingGalleryList = [...(nom.gallery || [])];
+          renderAdminGalleryPreview();
+          renderAdminNomineeFormCategories(nom.categoryIds);
+          document.getElementById('nomineeForm').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      tbody.querySelectorAll('[data-del-nom]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-del-nom');
+          if (!confirm('Xóa ứng cử viên này khỏi hệ thống?')) return;
+          state.db.nominees = state.db.nominees.filter(n => n.id !== id);
+          await pushDatabaseToDrive();
+          renderAdminAll();
+          showToast('Đã xóa ứng cử viên.', 'success');
+        });
+      });
+    }
+
+    function resetAdminNomineeForm() {
+      document.getElementById('nomFormHeading').textContent = 'Thêm Ứng Cử Viên Mới';
+      document.getElementById('nomineeForm').reset();
+      document.getElementById('editNomineeId').value = '';
+      document.getElementById('nomMainPhotoPreview').src = '';
+      state.editingGalleryList = [];
+      renderAdminGalleryPreview();
+      renderAdminNomineeFormCategories([]);
+    }
+
+    // --- Tab 4: Vote Adjustments, Vote Logs & IP Unlocker ---
+    function renderAdminVotesAndIpTab() {
+      // Populate Manual Vote Category & Nominee dropdowns
+      const catSel = document.getElementById('manualVoteCatSelect');
+      const prevCat = catSel.value;
+      catSel.innerHTML = state.db.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      if ([...catSel.options].some(o => o.value === prevCat)) catSel.value = prevCat;
+      updateManualVoteNomineeDropdown();
+
+      // Render IP Locks Table
+      const ipTbody = document.getElementById('adminIpLocksTableBody');
+      const lockEntries = Object.entries(state.db.ipLocks || {});
+      ipTbody.innerHTML = lockEntries.length === 0
+        ? `<tr><td colspan="3" style="text-align:center; color: var(--ink-muted);">Chưa có IP nào bị khóa.</td></tr>`
+        : lockEntries.map(([key, item]) => {
+            const catName = state.db.categories.find(c => c.id === item.categoryId)?.name || item.categoryId;
+            return `
+              <tr>
+                <td><code>${escapeHtml(item.ip)}</code></td>
+                <td>${escapeHtml(catName)}</td>
+                <td><button type="button" class="btn-sm" data-unlock-key="${escapeHtml(key)}">Mở khóa</button></td>
+              </tr>
+            `;
+          }).join('');
+
+      ipTbody.querySelectorAll('[data-unlock-key]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-unlock-key');
+          await unlockIpLockKey(key);
+        });
+      });
+
+      // Render Vote Logs Table
+      renderVoteLogsTable();
+    }
+
+    function updateManualVoteNomineeDropdown() {
+      const catId = document.getElementById('manualVoteCatSelect').value;
+      const nomSel = document.getElementById('manualVoteNomSelect');
+      const noms = state.db.nominees.filter(n => n.categoryIds.includes(catId));
+      nomSel.innerHTML = noms.map(n => `<option value="${n.id}">${escapeHtml(n.name)} (${getNomineeVotesInCategory(n, catId)} votes)</option>`).join('');
+      syncManualVoteNumberInput();
+    }
+
+    function syncManualVoteNumberInput() {
+      const catId = document.getElementById('manualVoteCatSelect').value;
+      const nomId = document.getElementById('manualVoteNomSelect').value;
+      const nom = state.db.nominees.find(n => n.id === nomId);
+      document.getElementById('manualVoteNumberInput').value = nom ? getNomineeVotesInCategory(nom, catId) : 0;
+    }
+
+    async function adjustManualVote(delta, exactValue = null) {
+      const catId = document.getElementById('manualVoteCatSelect').value;
+      const nomId = document.getElementById('manualVoteNomSelect').value;
+      const nom = state.db.nominees.find(n => n.id === nomId);
+      if (!nom || !catId) return;
+
+      nom.votes = nom.votes || {};
+      const current = Number(nom.votes[catId] || 0);
+      const nextVal = exactValue !== null ? Math.max(0, Math.floor(Number(exactValue))) : Math.max(0, current + delta);
+      nom.votes[catId] = nextVal;
+
+      await pushDatabaseToDrive();
+      updateManualVoteNomineeDropdown();
+      renderAdminNomineesTable();
+      renderAdminAnalyticsTab();
+      showToast(`Đã cập nhật số phiếu của "${nom.name}" thành ${nextVal.toLocaleString('vi-VN')}.`, 'success');
+    }
+
+    async function unlockIpLockKey(lockKey) {
+      const lockObj = state.db.ipLocks?.[lockKey];
+      if (lockObj) {
+        delete state.db.ipLocks[lockKey];
+        state.db.unlockedLog = state.db.unlockedLog || {};
+        state.db.unlockedLog[lockKey] = new Date().toISOString();
+      }
+      if (state.localIpLocks[lockKey]) {
+        delete state.localIpLocks[lockKey];
+        localStorage.setItem(STORAGE_KEYS.LOCAL_LOCKS, JSON.stringify(state.localIpLocks));
+      }
+      // Also delete from Firebase if configured
+      if (state.config.realtimeProvider === 'firebase' && state.config.firebaseUrl) {
+        const base = state.config.firebaseUrl.replace(/\/+$/, '');
+        fetch(`${base}/ip_locks/${encodeURIComponent(lockKey)}.json`, { method: 'DELETE' }).catch(() => {});
+      }
+      await pushDatabaseToDrive();
+      renderAdminVotesAndIpTab();
+      showToast('Đã mở khóa IP thành công!', 'success');
+    }
+
+    function renderVoteLogsTable() {
+      const keyword = (document.getElementById('voteLogSearchInput').value || '').toLowerCase().trim();
+      const tbody = document.getElementById('adminVoteLogsTableBody');
+      const votes = (state.db.votes || []).filter(v => {
+        if (!keyword) return true;
+        return [v.voterName, v.voterEmail, v.ip, v.categoryName, v.nomineeName]
+          .some(f => String(f || '').toLowerCase().includes(keyword));
+      });
+
+      document.getElementById('totalVoteLogsCount').textContent = votes.length;
+
+      tbody.innerHTML = votes.length === 0
+        ? `<tr><td colspan="8" style="text-align:center; color: var(--ink-muted);">Không có dữ liệu phiếu bầu phù hợp.</td></tr>`
+        : votes.map(v => {
+            const timeStr = new Date(v.timestamp).toLocaleString('vi-VN');
+            return `
+              <tr>
+                <td style="white-space: nowrap; font-size: 12px;">${timeStr}</td>
+                <td><strong>${escapeHtml(v.voterName)}</strong></td>
+                <td>${escapeHtml(v.voterEmail)}</td>
+                <td><strong>${Number(v.prediction).toLocaleString('vi-VN')}</strong></td>
+                <td><code>${escapeHtml(v.ip)}</code></td>
+                <td>${escapeHtml(v.categoryName)}</td>
+                <td>${escapeHtml(v.nomineeName)}</td>
+                <td>
+                  <button type="button" class="btn-sm btn-danger" data-del-vote="${v.id}">Xóa</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      tbody.querySelectorAll('[data-del-vote]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const voteId = btn.getAttribute('data-del-vote');
+          const vIdx = state.db.votes.findIndex(v => v.id === voteId);
+          if (vIdx === -1) return;
+          if (!confirm('Xóa phiếu bầu này và trừ 1 lượt vote của ứng cử viên?')) return;
+
+          const removed = state.db.votes[vIdx];
+          state.db.votes.splice(vIdx, 1);
+
+          const nom = state.db.nominees.find(n => n.id === removed.nomineeId);
+          if (nom && nom.votes && nom.votes[removed.categoryId] > 0) {
+            nom.votes[removed.categoryId] -= 1;
+          }
+
+          await pushDatabaseToDrive();
+          renderAdminAll();
+          showToast('Đã xóa phiếu bầu gian lận.', 'success');
+        });
+      });
+    }
+
+    // --- Tab 5: Chart.js Analytics & UTF-8 CSV/Excel Export ---
+    function renderAdminAnalyticsTab() {
+      const totalVotes = state.db.nominees.reduce((sum, n) => {
+        return sum + Object.values(n.votes || {}).reduce((a, b) => a + Number(b || 0), 0);
+      }, 0);
+      const uniqueIps = new Set((state.db.votes || []).map(v => v.ip).concat(Object.values(state.db.ipLocks || {}).map(l => l.ip))).size;
+
+      document.getElementById('kpiTotalVotes').textContent = totalVotes.toLocaleString('vi-VN');
+      document.getElementById('kpiTotalCats').textContent = state.db.categories.length;
+      document.getElementById('kpiTotalNoms').textContent = state.db.nominees.length;
+      document.getElementById('kpiUniqueIps').textContent = uniqueIps;
+
+      const catSelect = document.getElementById('analyticsCategorySelect');
+      const prevCat = catSelect.value;
+      catSelect.innerHTML = state.db.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      if ([...catSelect.options].some(o => o.value === prevCat)) catSelect.value = prevCat;
+
+      const selectedCatId = catSelect.value || state.db.categories[0]?.id;
+      if (!selectedCatId || typeof Chart === 'undefined') return;
+
+      const nominees = state.db.nominees.filter(n => n.categoryIds.includes(selectedCatId));
+      const labels = nominees.map(n => n.name);
+      const dataValues = nominees.map(n => getNomineeVotesInCategory(n, selectedCatId));
+      const totalCatVotes = dataValues.reduce((a, b) => a + b, 0) || 1;
+
+      const palette = ['#9E8248', '#C5A866', '#6F5829', '#DFC78C', '#4A3B1C', '#B89B5E'];
+
+      if (state.barChartInstance) state.barChartInstance.destroy();
+      if (state.pieChartInstance) state.pieChartInstance.destroy();
+
+      const barCtx = document.getElementById('votesBarChart').getContext('2d');
+      state.barChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Số lượt bình chọn',
+            data: dataValues,
+            backgroundColor: palette,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      const pieCtx = document.getElementById('votesPieChart').getContext('2d');
+      state.pieChartInstance = new Chart(pieCtx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.map((lbl, i) => `${lbl} (${((dataValues[i] / totalCatVotes) * 100).toFixed(1)}%)`),
+          datasets: [{
+            data: dataValues,
+            backgroundColor: palette,
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    function exportReportToCsvExcel() {
+      const rows = [
+        ['BÁO CÁO TỔNG HỢP KẾT QUẢ BÌNH CHỌN — GRAND ARTISTRY AWARDS'],
+        ['Thời gian xuất báo cáo', new Date().toLocaleString('vi-VN')],
+        [],
+        ['Hạng Mục', 'Ứng Cử Viên', 'Vai Trò', 'Tổng Lượt Bình Chọn', 'Tỷ Lệ (%)'],
+      ];
+
+      state.db.categories.forEach(cat => {
+        const catTotal = getCategoryTotalVotes(cat.id) || 1;
+        const noms = state.db.nominees.filter(n => n.categoryIds.includes(cat.id));
+        noms.forEach(nom => {
+          const v = getNomineeVotesInCategory(nom, cat.id);
+          const pct = ((v / catTotal) * 100).toFixed(2) + '%';
+          rows.push([cat.name, nom.name, nom.role, v, pct]);
+        });
+      });
+
+      rows.push([]);
+      rows.push(['NHẬT KÝ PHIẾU BẦU CHI TIẾT']);
+      rows.push(['Thời gian', 'Họ và tên', 'Email', 'Dự đoán số người giống bạn', 'Địa chỉ IP', 'Hạng mục', 'Ứng cử viên']);
+
+      (state.db.votes || []).forEach(v => {
+        rows.push([
+          new Date(v.timestamp).toLocaleString('vi-VN'),
+          v.voterName,
+          v.voterEmail,
+          v.prediction,
+          v.ip,
+          v.categoryName,
+          v.nomineeName
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows
+        .map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Bao_Cao_Binh_Chon_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file báo cáo CSV/Excel thành công!', 'success');
+    }
+
+    /**
+     * =========================================================================
+     * 11. UTILITIES & EVENT WIRING
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove('open');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const item = document.createElement('div');
+      item.className = `toast-item ${type}`;
+      item.textContent = message;
+      container.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        item.style.transition = 'all 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 3800);
+    }
+
+    function bindAllEvents() {
+      // Category Carousel Scroll Arrows
+      const track = document.getElementById('categoryCarouselTrack');
+      document.getElementById('catPrevBtn').addEventListener('click', () => {
+        track.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+      document.getElementById('catNextBtn').addEventListener('click', () => {
+        track.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+
+      // Modal Close Buttons & Backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        document.getElementById('lightboxModal').classList.remove('open');
+      });
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') e.target.classList.remove('open');
+      });
+
+      // Vote Submit Form
+      document.getElementById('voteSubmitForm').addEventListener('submit', handleVoteFormSubmit);
+
+      // Admin Entry & Auth
+      document.getElementById('openAdminBtn').addEventListener('click', openAdminEntry);
+      document.getElementById('adminLoginForm').addEventListener('submit', handleAdminLogin);
+      document.getElementById('exitAdminToPublicBtn').addEventListener('click', exitAdminToPublic);
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        state.isAdminAuthenticated = false;
+        sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+        exitAdminToPublic();
+        showToast('Đã đăng xuất khỏi Admin Portal.');
+      });
+
+      document.getElementById('adminManualSyncBtn').addEventListener('click', async () => {
+        await runFullSyncCycle();
+        showToast('Đã hoàn tất đồng bộ dữ liệu thời gian thực.', 'success');
+      });
+
+      // Admin Tabs Switching
+      document.querySelectorAll('.admin-tab-btn').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+          tabBtn.classList.add('active');
+          const panelId = tabBtn.getAttribute('data-admin-tab');
+          document.getElementById(panelId)?.classList.add('active');
+          if (panelId === 'tabAnalytics') renderAdminAnalyticsTab();
+        });
+      });
+
+      // Tab 1: Config Events
+      document.getElementById('cfgRealtimeProvider').addEventListener('change', toggleRealtimeProviderFields);
+      document.getElementById('connectGoogleDriveBtn').addEventListener('click', triggerGoogleDriveConnect);
+      document.getElementById('pushDbToDriveNowBtn').addEventListener('click', async () => {
+        if (!state.googleAccessToken) {
+          showToast('Vui lòng bấm "Kết nối Google Drive (OAuth2)" trước.', 'error');
+          return;
+        }
+        const ok = await pushDatabaseToDrive();
+        if (ok) showToast('Đã ghi đè database.json lên Google Drive thành công!', 'success');
+      });
+
+      document.getElementById('saveCloudConfigBtn').addEventListener('click', () => {
+        saveCloudConfig({
+          googleClientId: document.getElementById('cfgGoogleClientId').value.trim(),
+          googleApiKey: document.getElementById('cfgGoogleApiKey').value.trim(),
+          driveFolderId: document.getElementById('cfgDriveFolderId').value.trim(),
+          databaseFileId: document.getElementById('cfgDatabaseFileId').value.trim(),
+          realtimeProvider: document.getElementById('cfgRealtimeProvider').value,
+          firebaseUrl: document.getElementById('cfgFirebaseUrl').value.trim(),
+          supabaseUrl: document.getElementById('cfgSupabaseUrl').value.trim(),
+          supabaseKey: document.getElementById('cfgSupabaseKey').value.trim()
+        });
+        showToast('Đã lưu cấu hình kết nối Cloud & Realtime!', 'success');
+      });
+
+      document.getElementById('copyDeployShareLinkBtn').addEventListener('click', () => {
+        const publicCfg = {
+          googleApiKey: state.config.googleApiKey,
+          driveFolderId: state.config.driveFolderId,
+          databaseFileId: state.config.databaseFileId,
+          realtimeProvider: state.config.realtimeProvider,
+          firebaseUrl: state.config.firebaseUrl,
+          supabaseUrl: state.config.supabaseUrl,
+          supabaseKey: state.config.supabaseKey
+        };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(publicCfg))));
+        const shareUrl = `${window.location.origin}${window.location.pathname}?cfg=${encodeURIComponent(encoded)}`;
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('Đã sao chép Link Triển Khai Công Khai vào Clipboard!', 'success');
+        });
+      });
+
+      document.getElementById('saveBrandingBtn').addEventListener('click', async () => {
+        state.db.settings.awardTitle = document.getElementById('cfgAwardTitle').value.trim() || 'Giải Thưởng Tinh Hoa Nghệ Thuật';
+        state.db.settings.awardSubtitle = document.getElementById('cfgAwardSubtitle').value.trim();
+        await pushDatabaseToDrive();
+        showToast('Đã cập nhật thông tin giải thưởng!', 'success');
+      });
+
+      // Tab 2: Category Form Submit
+      document.getElementById('categoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editCategoryId').value;
+        const name = document.getElementById('catNameInput').value.trim();
+        const description = document.getElementById('catDescInput').value.trim();
+        if (!name) return;
+
+        if (editId) {
+          const cat = state.db.categories.find(c => c.id === editId);
+          if (cat) {
+            cat.name = name;
+            cat.description = description;
+          }
+        } else {
+          state.db.categories.push({
+            id: 'cat_' + Date.now(),
+            name,
+            description
+          });
+        }
+
+        document.getElementById('categoryForm').reset();
+        document.getElementById('editCategoryId').value = '';
+        document.getElementById('catFormHeading').textContent = 'Thêm Hạng Mục Mới';
+        await pushDatabaseToDrive();
+        renderAdminAll();
+        showToast('Đã lưu thông tin hạng mục!', 'success');
+      });
+
+      document.getElementById('resetCatFormBtn').addEventListener('click', () => {
+        document.getElementById('categoryForm').reset();
+        document.getElementById('editCategoryId').value = '';
+        document.getElementById('catFormHeading').textContent = 'Thêm Hạng Mục Mới';
+      });
+
+      // Tab 3: Nominee Image Uploads & Form Submit
+      document.getElementById('nomMainPhotoFile').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const btn = document.getElementById('saveNomineeSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Đang tải ảnh chính lên Drive...';
+        try {
+          const url = await uploadImageFileToDrive(file);
+          document.getElementById('nomMainPhotoUrl').value = url;
+          document.getElementById('nomMainPhotoPreview').src = url;
+          showToast('Đã tải ảnh đại diện chính thành công!', 'success');
+        } catch (err) {
+          showToast('Lỗi upload ảnh: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Lưu Ứng Cử Viên';
+        }
+      });
+
+      document.getElementById('nomMainPhotoUrl').addEventListener('input', (e) => {
+        document.getElementById('nomMainPhotoPreview').src = e.target.value.trim();
+      });
+
+      document.getElementById('nomGalleryFiles').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+        const btn = document.getElementById('saveNomineeSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = `Đang tải ${files.length} ảnh gallery...`;
+        try {
+          for (const f of files) {
+            const url = await uploadImageFileToDrive(f);
+            state.editingGalleryList.push(url);
+          }
+          renderAdminGalleryPreview();
+          showToast(`Đã thêm ${files.length} ảnh vào thư viện!`, 'success');
+        } catch (err) {
+          showToast('Lỗi upload gallery: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Lưu Ứng Cử Viên';
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('nomineeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editNomineeId').value;
+        const name = document.getElementById('nomNameInput').value.trim();
+        const role = document.getElementById('nomRoleInput').value.trim();
+        const bio = document.getElementById('nomBioInput').value.trim();
+        const mainPhoto = document.getElementById('nomMainPhotoUrl').value.trim();
+        const checkedCats = Array.from(document.querySelectorAll('input[name="nomCatCheck"]:checked')).map(cb => cb.value);
+
+        if (checkedCats.length === 0) {
+          showToast('Vui lòng chọn ít nhất 01 hạng mục cho ứng cử viên.', 'error');
+          return;
+        }
+
+        const gallery = Array.from(new Set([mainPhoto, ...state.editingGalleryList].filter(Boolean)));
+
+        if (editId) {
+          const nom = state.db.nominees.find(n => n.id === editId);
+          if (nom) {
+            nom.name = name;
+            nom.role = role;
+            nom.bio = bio;
+            nom.mainPhoto = mainPhoto || nom.mainPhoto;
+            nom.categoryIds = checkedCats;
+            nom.gallery = gallery.length ? gallery : [nom.mainPhoto];
+            checkedCats.forEach(cid => {
+              if (typeof nom.votes[cid] !== 'number') nom.votes[cid] = 0;
+            });
+          }
+        } else {
+          const votesObj = {};
+          checkedCats.forEach(cid => { votesObj[cid] = 0; });
+          const finalMain = mainPhoto || fallbackAvatarSvg(name);
+          state.db.nominees.push({
+            id: 'nom_' + Date.now(),
+            name,
+            role,
+            bio,
+            categoryIds: checkedCats,
+            mainPhoto: finalMain,
+            gallery: gallery.length ? gallery : [finalMain],
+            votes: votesObj
+          });
+        }
+
+        resetAdminNomineeForm();
+        await pushDatabaseToDrive();
+        renderAdminAll();
+        showToast('Đã lưu thông tin ứng cử viên & đồng bộ!', 'success');
+      });
+
+      document.getElementById('resetNomFormBtn').addEventListener('click', resetAdminNomineeForm);
+      document.getElementById('adminFilterNomCat').addEventListener('change', renderAdminNomineesTable);
+
+      // Tab 4: Manual Vote & IP Unlocker Events
+      document.getElementById('manualVoteCatSelect').addEventListener('change', updateManualVoteNomineeDropdown);
+      document.getElementById('manualVoteNomSelect').addEventListener('change', syncManualVoteNumberInput);
+      document.getElementById('btnVotePlus1').addEventListener('click', () => adjustManualVote(1));
+      document.getElementById('btnVotePlus10').addEventListener('click', () => adjustManualVote(10));
+      document.getElementById('btnVoteMinus1').addEventListener('click', () => adjustManualVote(-1));
+      document.getElementById('btnApplyExactVote').addEventListener('click', () => {
+        const val = document.getElementById('manualVoteNumberInput').value;
+        adjustManualVote(0, val);
+      });
+
+      document.getElementById('btnManualUnlockIp').addEventListener('click', async () => {
+        const targetIp = document.getElementById('manualUnlockIpInput').value.trim();
+        if (!targetIp) {
+          showToast('Vui lòng nhập địa chỉ IP cần mở khóa.', 'error');
+          return;
+        }
+        const safePrefix = targetIp.replace(/[.#$\[\]/]/g, '_') + '__';
+        const matchingKeys = Object.keys(state.db.ipLocks || {}).filter(k => k.startsWith(safePrefix));
+        for (const k of matchingKeys) {
+          await unlockIpLockKey(k);
+        }
+        state.db.unlockedLog = state.db.unlockedLog || {};
+        state.db.unlockedLog[targetIp] = new Date().toISOString();
+        await pushDatabaseToDrive();
+        document.getElementById('manualUnlockIpInput').value = '';
+        renderAdminVotesAndIpTab();
+        showToast(`Đã mở khóa toàn bộ lượt bình chọn cho IP ${targetIp}.`, 'success');
+      });
+
+      document.getElementById('voteLogSearchInput').addEventListener('input', renderVoteLogsTable);
+
+      // Tab 5: Analytics & Export
+      document.getElementById('analyticsCategorySelect').addEventListener('change', renderAdminAnalyticsTab);
+      document.getElementById('exportCsvExcelBtn').addEventListener('click', exportReportToCsvExcel);
+    }
+
+    /**
+     * =========================================================================
+     * 12. APPLICATION BOOTSTRAP
+     * =========================================================================
+     */
+    (async function bootstrapApp() {
+      state.fingerprint = computeBrowserFingerprint();
+      bindAllEvents();
+      renderAllPublicUI();
+
+      // Resolve real Public IP immediately
+      await resolvePublicIp();
+      renderIpStatusBar();
+      renderNomineeGrid();
+
+      // Check #admin hash route
+      if (window.location.hash === '#admin') {
+        openAdminEntry();
+      }
+
+      // Initial Cloud & Realtime Pull + Start 7-Second Realtime Polling
+      await runFullSyncCycle();
+      state.pollTimer = setInterval(runFullSyncCycle, 7000);
+    })();
+  </script>
+</body>
+</html>
